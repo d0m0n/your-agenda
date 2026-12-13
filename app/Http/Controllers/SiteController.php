@@ -55,7 +55,7 @@ class SiteController extends Controller
 
         Site::create([
             'uuid' => $uuid,
-            'title' => $request->string('title'),
+            'title' => $request->siteTitle(),
             'original_filename' => $zipFile->getClientOriginalName(),
             'index_path' => $indexPath,
             'user_id' => $request->user()->id,
@@ -75,16 +75,29 @@ class SiteController extends Controller
             return back()->withInput()->withErrors(['zip_file' => $e->getMessage()]);
         }
 
-        Site::create([
+        $site = Site::create([
             'meeting_id' => $meeting->id,
             'uuid' => $uuid,
-            'title' => $request->string('title'),
+            'title' => $request->siteTitle(),
             'original_filename' => $zipFile->getClientOriginalName(),
             'index_path' => $indexPath,
             'user_id' => $request->user()->id,
         ]);
 
-        return redirect()->route('meetings.agenda', $meeting)->with('status', '議案ファイルをアップロードしました。');
+        $redirect = redirect()->route('meetings.agenda', $meeting);
+
+        // バリデーションで同じ会議の次第項目であることは確認済み。
+        // site_id/material_idは排他のため、資料へのリンクがあれば外して置き換える。
+        if ($request->filled('agenda_item_id')) {
+            $agendaItem = $meeting->agendaItems()->findOrFail($request->integer('agenda_item_id'));
+            $agendaItem->update(['site_id' => $site->id, 'material_id' => null]);
+
+            return $redirect
+                ->with('status', '議案ファイルをアップロードし、「'.$agendaItem->title.'」にリンクしました。')
+                ->with('highlightAgendaItem', $agendaItem->id);
+        }
+
+        return $redirect->with('status', '議案ファイルをアップロードしました。');
     }
 
     /**
@@ -137,6 +150,12 @@ class SiteController extends Controller
         File::deleteDirectory(storage_path('app/public/sites/'.$site->uuid));
 
         $site->delete();
+
+        // 会議専用の議案ファイルは次第編集画面から削除されるため、同じ画面へ戻す
+        // (以前は旧画面のサイト一覧へ飛ばされ、作業の流れが途切れていた)。
+        if ($site->meeting_id) {
+            return redirect()->route('meetings.agenda', $site->meeting_id)->with('status', '議案ファイルを削除しました。');
+        }
 
         return redirect()->route('sites.index')->with('status', 'サイトを削除しました。');
     }

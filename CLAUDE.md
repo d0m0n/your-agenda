@@ -143,6 +143,24 @@
     `resources/views/help/`。目次リンクでページ内の各セクションへ移動できる)。
     契約状態に関わらず読めるよう、can:manage・subscribedいずれの
     ミドルウェアも外している
+- 上記に加え、次第編集画面(`meetings.agenda`)の操作改善と不具合修正を実施:
+  - 不具合修正: 次第編集画面で議案ファイルを削除すると、ナビに無い旧画面
+    (`sites.index`)へ飛ばされていたのを、会議専用の議案ファイル
+    (meeting_idあり)なら次第編集画面へ戻すよう修正(`SiteController::destroy()`)。
+    削除確認には、その議案ファイルにリンクしている次第項目の件数を表示する
+  - 次第の追加・編集・並べ替え後も画面全体の再読み込み自体は従来どおりだが、
+    `[data-preserve-scroll]`内のフォーム送信前のスクロール位置を
+    sessionStorageに保存して復元する(`resources/js/app.js`)。直前に操作した
+    項目はセッションの`highlightAgendaItem`で一瞬縁取り表示(`.agenda-item-highlight`)
+  - 項目追加後は同じ入力欄(子項目なら同じ親の子項目追加フォーム)を開いた
+    ままフォーカスし、続けて入力できる(セッションの`continueAdding`)
+  - 議案ファイルのアップロード欄をドラッグ&ドロップ対応に
+    (`x-file-drop-input`コンポーネント+Alpineの`fileDrop`)。タイトルは任意に
+    なり、空欄ならファイル名(拡張子なし)を使う(`StoreSiteRequest::siteTitle()`)
+  - アップロード時に「リンクする次第項目」を選ぶと、その項目のsite_idに直接
+    紐付ける(material_idは排他のため外す)。同じ会議の次第項目IDのみ受け付ける。
+    リンクの無い次第項目には「議案を追加」ボタンがあり、押すとアップロード欄で
+    その項目が選択された状態になる
 
 ## 開発環境
 - Docker + Laravel Sail

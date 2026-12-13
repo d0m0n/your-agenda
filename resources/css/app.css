@@ -34,6 +34,26 @@
 }
 
 /*
+ * 次第編集画面で直前に追加・編集・並べ替えした項目を、再読み込み後に
+ * 一瞬だけ真鍮色で縁取りして「どこが変わったか」を伝える。
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .agenda-item-highlight {
+        animation: agenda-item-highlight 1.8s ease-out;
+    }
+}
+
+@keyframes agenda-item-highlight {
+    0%,
+    35% {
+        box-shadow: 0 0 0 2px theme('colors.brass.300');
+    }
+    100% {
+        box-shadow: 0 0 0 2px transparent;
+    }
+}
+
+/*
  * メンバー名刺カードの前後移動時、カードだけを「めくる」ように
  * 遷移させる(ナビ・見出し等ページの他要素は対象外)。
  * view-transition-name を持つ要素のみ対象になるため、対応ブラウザでは

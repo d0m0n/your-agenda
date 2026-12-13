@@ -77,7 +77,7 @@ class MeetingController extends Controller
     {
         $meeting->load(self::AGENDA_ITEM_RELATIONS);
         $members = $meeting->organization->members()->with('position')->orderBy('name')->get();
-        $sites = $meeting->sites;
+        $sites = $meeting->sites()->withCount('agendaItems')->get();
         $materials = Material::orderBy('title')->get();
 
         $pastMeetings = Meeting::where('id', '!=', $meeting->id)

@@ -3,7 +3,13 @@
     $linkTitle = $item->site->title ?? $item->material->title ?? null;
 @endphp
 
-<div x-data="{ editing: false }" class="border border-gray-200 dark:border-gray-700 rounded-md p-4 {{ $nested ? 'bg-gray-50 dark:bg-gray-900/40' : '' }}">
+@php
+    $highlighted = session('highlightAgendaItem') === $item->id;
+@endphp
+
+<div x-data="{ editing: false }" id="agenda-item-{{ $item->id }}"
+    @if ($highlighted) data-agenda-highlight @endif
+    class="border border-gray-200 dark:border-gray-700 rounded-md p-4 scroll-mt-24 {{ $nested ? 'bg-gray-50 dark:bg-gray-900/40' : '' }} {{ $highlighted ? 'agenda-item-highlight' : '' }}">
     <div x-show="!editing" class="flex items-center justify-between gap-4">
         <div>
             <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ $number }}. {{ $item->title }}</p>
@@ -28,6 +34,10 @@
                 @csrf
                 <button type="submit" @if($isLast) disabled class="opacity-30" @endif class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&darr;</button>
             </form>
+            @unless ($linkTitle)
+                <button type="button" @click="$dispatch('agenda-upload-for', { id: {{ $item->id }} })"
+                    class="text-sm text-leather-500 dark:text-leather-300 hover:underline">{{ __('議案を追加') }}</button>
+            @endunless
             <button type="button" @click="editing = true" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</button>
             <x-confirm-delete-button
                 :id="'delete-agenda-item-'.$item->id"

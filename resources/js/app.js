@@ -56,4 +56,77 @@ Alpine.data('uploadProgress', () => ({
     },
 }));
 
+/**
+ * ドラッグ&ドロップ対応のファイル選択欄(x-file-drop-input)。選択された
+ * ファイル名を表示し、titleTargetId の入力欄が空(または前回自動入力した
+ * 値のまま)なら、ファイル名(拡張子なし)をタイトルとして自動入力する。
+ */
+Alpine.data('fileDrop', (titleTargetId = null) => ({
+    dragging: false,
+    fileName: '',
+    autoTitle: '',
+
+    drop(event) {
+        this.dragging = false;
+        const file = event.dataTransfer?.files?.[0];
+        if (!file) {
+            return;
+        }
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        this.$refs.input.files = transfer.files;
+        this.changed();
+    },
+
+    changed() {
+        const file = this.$refs.input.files?.[0];
+        this.fileName = file ? file.name : '';
+
+        const titleInput = titleTargetId ? document.getElementById(titleTargetId) : null;
+        if (!file || !titleInput) {
+            return;
+        }
+
+        const current = titleInput.value.trim();
+        if (current === '' || current === this.autoTitle) {
+            this.autoTitle = file.name.replace(/\.[^.]+$/, '');
+            titleInput.value = this.autoTitle;
+        }
+    },
+}));
+
+/**
+ * [data-preserve-scroll] 内のフォーム送信(次第の追加・並べ替え・編集等)は
+ * サーバー側でリダイレクトされ画面全体が再読み込みされるため、そのままでは
+ * 毎回ページ先頭に戻ってしまう。送信直前のスクロール位置を覚えておき、
+ * 再読み込み後に同じ位置へ戻す。XHRでのアップロード(uploadProgress)も
+ * submitイベント自体は発火するため同じ仕組みで復元される。
+ */
+const scrollStorageKey = `preserveScroll:${location.pathname}`;
+
+document.addEventListener('submit', (event) => {
+    if (event.target.closest('[data-preserve-scroll]')) {
+        sessionStorage.setItem(scrollStorageKey, String(window.scrollY));
+    }
+}, true);
+
+const savedScroll = sessionStorage.getItem(scrollStorageKey);
+if (savedScroll !== null) {
+    sessionStorage.removeItem(scrollStorageKey);
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, Number(savedScroll));
+}
+
+// 直前に操作した次第項目が画面外にある場合だけ、最小限のスクロールで見える位置に出す。
+const highlighted = document.querySelector('[data-agenda-highlight]');
+if (highlighted) {
+    const rect = highlighted.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        highlighted.scrollIntoView({ block: 'nearest' });
+    }
+}
+
 Alpine.start();

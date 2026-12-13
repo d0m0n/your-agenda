@@ -20,11 +20,16 @@ class AgendaItemController extends Controller
             ? ((int) AgendaItem::where('parent_id', $parentId)->max('order')) + 1
             : ((int) $meeting->topLevelAgendaItems()->max('order')) + 1;
 
-        $meeting->agendaItems()->create([...$data, 'order' => $nextOrder]);
+        $item = $meeting->agendaItems()->create([...$data, 'order' => $nextOrder]);
 
         $status = $parentId ? '子項目を追加しました。' : '次第を追加しました。';
 
-        return redirect()->route('meetings.agenda', $meeting)->with('status', $status);
+        // 続けて入力しやすいよう、追加直後は同じ入力欄(子項目なら同じ親の
+        // 子項目追加フォーム)を開いたままフォーカスし、追加した項目を強調表示する。
+        return redirect()->route('meetings.agenda', $meeting)
+            ->with('status', $status)
+            ->with('highlightAgendaItem', $item->id)
+            ->with('continueAdding', $parentId ? 'child:'.$parentId : 'top');
     }
 
     public function update(AgendaItemRequest $request, Meeting $meeting, AgendaItem $agendaItem): RedirectResponse
@@ -33,7 +38,9 @@ class AgendaItemController extends Controller
 
         $agendaItem->update($this->normalizeAssignee($request->validated()));
 
-        return redirect()->route('meetings.agenda', $meeting)->with('status', '次第を更新しました。');
+        return redirect()->route('meetings.agenda', $meeting)
+            ->with('status', '次第を更新しました。')
+            ->with('highlightAgendaItem', $agendaItem->id);
     }
 
     /**
@@ -110,14 +117,14 @@ class AgendaItemController extends Controller
     {
         $this->swapOrder($meeting, $agendaItem, 'up');
 
-        return redirect()->route('meetings.agenda', $meeting);
+        return redirect()->route('meetings.agenda', $meeting)->with('highlightAgendaItem', $agendaItem->id);
     }
 
     public function moveDown(Meeting $meeting, AgendaItem $agendaItem): RedirectResponse
     {
         $this->swapOrder($meeting, $agendaItem, 'down');
 
-        return redirect()->route('meetings.agenda', $meeting);
+        return redirect()->route('meetings.agenda', $meeting)->with('highlightAgendaItem', $agendaItem->id);
     }
 
     private function swapOrder(Meeting $meeting, AgendaItem $agendaItem, string $direction): void

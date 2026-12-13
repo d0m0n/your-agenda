@@ -21,7 +21,8 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        {{-- data-preserve-scroll: この中のフォーム送信後、再読み込みされても元のスクロール位置に戻す(resources/js/app.js) --}}
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6" data-preserve-scroll>
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('議案ファイル') }}</h3>
@@ -47,7 +48,9 @@
                                         <x-confirm-delete-button
                                             :id="'delete-site-'.$site->id"
                                             :action="route('sites.destroy', $site)"
-                                            :message="__('この議案ファイルを削除しますか?')"
+                                            :message="$site->agenda_items_count > 0
+                                                ? __('この議案ファイルは次第の:count件の項目からリンクされています。削除するとリンクも外れます。削除しますか?', ['count' => $site->agenda_items_count])
+                                                : __('この議案ファイルを削除しますか?')"
                                             class="text-xs">
                                             {{ __('削除') }}
                                         </x-confirm-delete-button>
@@ -61,8 +64,7 @@
                                     @method('PUT')
                                     <input type="hidden" name="site_id" value="{{ $site->id }}">
                                     <div class="flex-1 min-w-[12rem]">
-                                        <input type="file" name="zip_file" accept=".zip,.pdf,.jpg,.jpeg,.png,.gif,.webp" required
-                                            class="block w-full text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 rounded-md cursor-pointer focus:outline-none" />
+                                        <x-file-drop-input name="zip_file" accept=".zip,.pdf,.jpg,.jpeg,.png,.gif,.webp" required />
                                         @if (old('site_id') == $site->id)
                                             <x-input-error :messages="$errors->get('zip_file')" class="mt-1" />
                                         @endif
@@ -81,28 +83,55 @@
                     </ul>
                 @endif
 
-                <form method="POST" action="{{ route('meetings.sites.store', $meeting) }}" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end"
-                    x-data="uploadProgress()" @submit.prevent="submitViaXhr">
-                    @csrf
-                    <div>
-                        <x-input-label for="site_title" :value="__('タイトル')" />
-                        <x-text-input id="site_title" name="title" type="text" class="mt-1 block w-full" required />
-                        <x-input-error :messages="$errors->get('title')" class="mt-2" />
-                    </div>
-                    <div>
-                        <x-input-label for="zip_file" :value="__('議案ファイル(Zip / PDF / 画像)')" />
-                        <input id="zip_file" name="zip_file" type="file" accept=".zip,.pdf,.jpg,.jpeg,.png,.gif,.webp" required
-                            class="mt-1 block w-full text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 rounded-md cursor-pointer focus:outline-none" />
-                        <x-input-error :messages="$errors->get('zip_file')" class="mt-2" />
-                        <x-upload-progress-bar />
-                    </div>
-                    <div>
-                        <x-primary-button class="disabled:opacity-50 disabled:cursor-not-allowed" x-bind:disabled="uploading">
-                            <span x-show="!uploading">{{ __('アップロード') }}</span>
-                            <span x-show="uploading" x-cloak>{{ __('アップロード中…') }}</span>
-                        </x-primary-button>
-                    </div>
-                </form>
+                @php
+                    $linkableAgendaItems = $meeting->topLevelAgendaItems->flatMap(
+                        fn ($top) => collect([$top])->concat($top->children)
+                    );
+                @endphp
+                <div x-data="{ linkTo: @js((string) old('agenda_item_id', '')) }"
+                    @agenda-upload-for.window="linkTo = String($event.detail.id); $nextTick(() => { $el.scrollIntoView({ behavior: 'smooth', block: 'center' }) })">
+                    <form method="POST" action="{{ route('meetings.sites.store', $meeting) }}" enctype="multipart/form-data" class="space-y-3"
+                        x-data="uploadProgress()" @submit.prevent="submitViaXhr">
+                        @csrf
+                        <div>
+                            <x-input-label for="zip_file" :value="__('議案ファイル(Zip / PDF / 画像)')" />
+                            <x-file-drop-input id="zip_file" name="zip_file" accept=".zip,.pdf,.jpg,.jpeg,.png,.gif,.webp" required
+                                title-target="site_title" class="mt-1" />
+                            <x-input-error :messages="$errors->get('zip_file')" class="mt-2" />
+                            <x-upload-progress-bar />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <x-input-label for="site_title" :value="__('タイトル')" />
+                                <x-text-input id="site_title" name="title" type="text" class="mt-1 block w-full" :value="old('title')"
+                                    placeholder="{{ __('省略するとファイル名になります') }}" />
+                                <x-input-error :messages="$errors->get('title')" class="mt-2" />
+                            </div>
+                            @if ($linkableAgendaItems->isNotEmpty())
+                                <div>
+                                    <x-input-label for="site_agenda_item_id" :value="__('リンクする次第項目(任意)')" />
+                                    <select id="site_agenda_item_id" name="agenda_item_id" x-model="linkTo"
+                                        class="mt-1 block w-full border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
+                                        <option value="">{{ __('あとで設定する') }}</option>
+                                        @foreach ($linkableAgendaItems as $linkable)
+                                            @php $current = $linkable->site->title ?? $linkable->material->title ?? null; @endphp
+                                            <option value="{{ $linkable->id }}">
+                                                {{ $linkable->parent_id ? '　└ ' : '' }}{{ $linkable->title }}{{ $current ? '(現在: '.$current.')' : '' }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <x-input-error :messages="$errors->get('agenda_item_id')" class="mt-2" />
+                                </div>
+                            @endif
+                        </div>
+                        <div>
+                            <x-primary-button class="disabled:opacity-50 disabled:cursor-not-allowed" x-bind:disabled="uploading">
+                                <span x-show="!uploading">{{ __('アップロード') }}</span>
+                                <span x-show="uploading" x-cloak>{{ __('アップロード中…') }}</span>
+                            </x-primary-button>
+                        </div>
+                    </form>
+                </div>
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ __('Zipの場合はgian.htmをZip直下、もしくは1階層下のフォルダに配置してください。PDF・画像はファイル名を問わずそのままアップロードできます。') }}</p>
             </div>
 
@@ -166,7 +195,7 @@
                         ])
 
                         <div class="ml-6 pl-4 border-l-2 border-gray-200 dark:border-gray-700 space-y-3"
-                            x-data="{ showAddChild: {{ old('parent_id') == $item->id ? 'true' : 'false' }} }">
+                            x-data="{ showAddChild: {{ old('parent_id') == $item->id || session('continueAdding') === 'child:'.$item->id ? 'true' : 'false' }} }">
                             @foreach ($item->children as $child)
                                 @include('meetings._agenda-item-row', [
                                     'meeting' => $meeting, 'item' => $child, 'members' => $members, 'sites' => $sites, 'materials' => $materials,
@@ -186,7 +215,8 @@
                                 <input type="hidden" name="parent_id" value="{{ $item->id }}">
                                 <div class="sm:col-span-3">
                                     <x-input-label :value="__('子項目を追加')" />
-                                    <x-text-input name="title" type="text" class="mt-1 block w-full" placeholder="{{ __('例: ●●の件') }}" value="{{ old('parent_id') == $item->id ? old('title') : '' }}" required />
+                                    <x-text-input name="title" type="text" class="mt-1 block w-full" placeholder="{{ __('例: ●●の件') }}" value="{{ old('parent_id') == $item->id ? old('title') : '' }}" required
+                                        :x-init="session('continueAdding') === 'child:'.$item->id ? '$nextTick(() => $el.focus({ preventScroll: true }))' : null" />
                                     <x-input-error :messages="$errors->get('title')" class="mt-2" />
                                 </div>
                                 <div>
@@ -210,7 +240,9 @@
                     @csrf
                     <div class="sm:col-span-3">
                         <x-input-label for="new_title" :value="__('議題を追加')" />
-                        <x-text-input id="new_title" name="title" type="text" class="mt-1 block w-full" placeholder="{{ __('議題名') }}" required />
+                        <x-text-input id="new_title" name="title" type="text" class="mt-1 block w-full" placeholder="{{ __('議題名') }}" required
+                            :x-data="session('continueAdding') === 'top' ? '' : null"
+                            :x-init="session('continueAdding') === 'top' ? '$nextTick(() => $el.focus({ preventScroll: true }))' : null" />
                         <x-input-error :messages="$errors->get('title')" class="mt-2" />
                     </div>
                     <div>
