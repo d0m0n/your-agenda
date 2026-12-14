@@ -293,16 +293,17 @@
   ->withoutGlobalScope(OrganizationScope::class) を使って組織を横断する
 
 ## データ構造(実装済み)
-- organizations: name, billing_email(nullable, 任意設定の請求先メール
-  アドレス。組織にはログインユーザーのようなemailカラムが無いため新設した。
-  `Organization::stripeEmail()`でCashierに返し、Stripeの顧客情報
-  (領収書・請求書メールの送付先)に同期する。未設定の場合は、その組織の
-  一般ユーザーのログイン用メールアドレスにフォールバックする(請求先が
-  別にある組織だけ`billing_email`を設定すればよい)。基本設定画面で
-  変更すると、既にStripe顧客が存在する組織(`hasStripeId()`)は
-  `syncStripeCustomerDetails()`で即座にStripe側にも反映する。
-  Stripe API呼び出しが失敗しても設定保存自体は失敗させない
-  (`OrganizationSettingsController::update()`でtry/catchしreport()のみ)),
+- organizations: name, billing_email(nullable。以前は基本設定画面で
+  入力できた請求先メールアドレスの名残。入力欄は廃止済みで、既に入力
+  済みの組織だけ`Organization::stripeEmail()`がStripe顧客の新規作成時に
+  優先して使う。領収書・請求書メールの送付先は、Stripe顧客の作成時は
+  一般ユーザーのログイン用メールアドレス、その後の変更は利用者が
+  Stripeのカスタマーポータルで行う運用。基本設定の保存時は組織名が
+  変わった場合だけ`updateStripeCustomer(['name' => ...])`で名前のみを
+  同期し、メールアドレスは上書きしない(`syncStripeCustomerDetails()`を
+  使うとポータルで変えたアドレスが元に戻ってしまうため。
+  `OrganizationSettingsController::update()`。Stripe API呼び出しが
+  失敗しても設定保存自体は失敗させずreport()のみ)),
   plan(`App\Enums\OrganizationPlan`にキャスト。standard/plusの2値、
   デフォルトstandard。プラス限定機能を将来追加するための準備で、
   プラスの金額・機能はまだ未確定のため、Stripe側の価格連携は行わず
@@ -425,7 +426,8 @@
    - お支払い管理(現在の契約状況表示、Stripeカスタマーポータルへの
      導線。下記「契約・課金」参照)
    - ダッシュボードの組織ヘッダー画像の設定
-   - 組織情報の編集(組織名は必須、請求先メールアドレスは任意設定)
+   - 組織情報の編集(組織名は必須。請求先メールアドレスはStripeの
+    カスタマーポータルで変更するため、基本設定には置かない)
    - GoogleカレンダーIDの設定(独立したメニュー項目ではなく基本設定に統合)
    - オブザーブユーザー管理への導線
    - 案内文のデフォルトテンプレート編集(下記「案内文作成」参照)

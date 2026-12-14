@@ -103,13 +103,6 @@
                     </div>
 
                     <div>
-                        <x-input-label for="billing_email" :value="__('請求先メールアドレス')" />
-                        <x-text-input id="billing_email" name="billing_email" type="email" class="mt-1 block w-full" :value="old('billing_email', $organization->billing_email)" />
-                        <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">{{ __('領収書・請求書メールの送付先です。未設定の場合はログイン用メールアドレスが使われます。請求先が別の場合のみ入力してください。') }}</p>
-                        <x-input-error :messages="$errors->get('billing_email')" class="mt-2" />
-                    </div>
-
-                    <div>
                         <x-input-label for="google_calendar_id" :value="__('Google カレンダーID')" />
                         <x-text-input id="google_calendar_id" name="google_calendar_id" type="text" class="mt-1 block w-full"
                             :value="old('google_calendar_id', $organization->google_calendar_id)" placeholder="example@group.calendar.google.com" />

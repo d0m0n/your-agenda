@@ -113,12 +113,13 @@ class Organization extends Model
     }
 
     /**
-     * Cashierが顧客情報の作成・同期(syncStripeCustomerDetails)に使う
-     * メールアドレス。組織にはログインユーザーのようなemailカラムが無いため、
-     * 基本設定画面で任意設定できる`billing_email`をここで返す
-     * (Stripeからの領収書・請求書メール等の送付先になる)。
-     * 未設定の場合は、その組織の一般ユーザーのログイン用メールアドレスを
-     * 代わりに使う(請求先が別にある組織だけ`billing_email`を設定すればよい)。
+     * CashierがStripe顧客を新規作成するときに使うメールアドレス
+     * (Stripeからの領収書・請求書メール等の最初の送付先になる)。
+     * 組織にはemailカラムが無いため、一般ユーザーのログイン用メールアドレスを使う。
+     * 作成後の送付先の変更は、利用者がStripeのカスタマーポータルで行う
+     * (アプリ側からは上書きしない。OrganizationSettingsController::update()参照)。
+     * `billing_email`は以前基本設定画面で入力できた名残で、既に入力済みの
+     * 組織だけ優先して使う(入力欄は廃止済み。新たに設定する経路は無い)。
      */
     public function stripeEmail(): ?string
     {

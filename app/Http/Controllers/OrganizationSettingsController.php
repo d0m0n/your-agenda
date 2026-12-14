@@ -56,12 +56,15 @@ class OrganizationSettingsController extends Controller
 
         $organization->update($data);
 
-        // Stripeに顧客レコードが存在する場合、組織名・請求先メールアドレスの
-        // 変更をStripe側にも反映する(領収書・請求書メールの送付先として使われる)。
+        // Stripeに顧客レコードが存在する場合、組織名の変更をStripe側にも反映する
+        // (請求書・領収書の宛名)。メールアドレスは送らない: 領収書等の送付先は
+        // 利用者がStripeのカスタマーポータルで変更する運用のため、ここで
+        // syncStripeCustomerDetails()を使うとポータルで変えたアドレスを
+        // アプリ側の値で上書きして戻してしまう。
         // Stripe側の障害等で失敗しても、ここまでの設定保存自体は失わせない。
-        if ($organization->hasStripeId()) {
+        if ($organization->hasStripeId() && $organization->wasChanged('name')) {
             try {
-                $organization->syncStripeCustomerDetails();
+                $organization->updateStripeCustomer(['name' => $organization->stripeName()]);
             } catch (Throwable $e) {
                 report($e);
             }
