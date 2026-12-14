@@ -62,13 +62,14 @@
                                     </td>
                                     <td class="block md:table-cell mt-2 md:mt-0 md:px-6 md:py-3 text-left md:text-right text-sm">
                                         <div class="flex flex-wrap items-center md:justify-end gap-x-4 gap-y-2">
-                                            <a href="{{ route('materials.download', $material) }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('ダウンロード') }}</a>
+                                            <a href="{{ route('materials.download', $material) }}" target="_blank" rel="noopener noreferrer" class="py-1.5 md:py-0 text-leather-500 dark:text-leather-200 hover:underline">{{ __('ダウンロード') }}</a>
                                             @can('manage')
-                                                <button type="button" @click="replacing = !replacing" class="text-xs text-ink-600 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
+                                                <button type="button" @click="replacing = !replacing" class="py-1.5 md:py-0 text-ink-600 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
                                                 <x-confirm-delete-button
                                                     :id="'delete-material-'.$material->id"
                                                     :action="route('materials.destroy', $material)"
-                                                    :message="__('この資料を削除しますか?')">
+                                                    :message="__('この資料を削除しますか?')"
+                                                    class="py-1.5 md:py-0">
                                                     {{ __('削除') }}
                                                 </x-confirm-delete-button>
                                             @endcan

@@ -174,9 +174,9 @@
                         <div class="{{ $paneBodyClass }}">
                             <ul>
                                 @forelse ($materials as $material)
-                                    <li class="flex items-center justify-between text-sm py-2 first:pt-0 last:pb-0 border-b border-dashed border-paper-200 dark:border-ink-700 last:border-b-0">
-                                        <span class="text-ink-800 dark:text-paper-100">{{ $material->title }}</span>
-                                        <a href="{{ route('materials.download', $material) }}" class="text-leather-500 dark:text-leather-200 hover:underline text-xs font-medium">{{ __('ダウンロード') }}</a>
+                                    <li class="flex items-start justify-between gap-3 text-sm py-2 first:pt-0 last:pb-0 border-b border-dashed border-paper-200 dark:border-ink-700 last:border-b-0">
+                                        <span class="min-w-0 break-words text-ink-800 dark:text-paper-100">{{ $material->title }}</span>
+                                        <a href="{{ route('materials.download', $material) }}" class="shrink-0 whitespace-nowrap pt-0.5 text-leather-500 dark:text-leather-200 hover:underline text-xs font-medium">{{ __('ダウンロード') }}</a>
                                     </li>
                                 @empty
                                     <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('資料はまだありません。') }}</p>

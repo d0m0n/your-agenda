@@ -62,6 +62,20 @@ class MemberProfileTest extends TestCase
         $response->assertSee('1990年5月14日');
     }
 
+    public function test_member_profile_phone_and_email_are_tappable_links(): void
+    {
+        [$organization, $general] = $this->createTenant();
+        $member = Member::factory()->for($organization, 'organization')->create([
+            'phone' => '090-1234-5678',
+            'email' => 'taro@example.com',
+        ]);
+
+        $this->actingAs($general)->get(route('members.show', $member))
+            ->assertOk()
+            ->assertSee('href="tel:09012345678"', false)
+            ->assertSee('href="mailto:taro@example.com"', false);
+    }
+
     public function test_member_profile_page_omits_empty_sections_gracefully(): void
     {
         [$organization, $general] = $this->createTenant();

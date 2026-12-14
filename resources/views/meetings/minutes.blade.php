@@ -35,7 +35,7 @@
                          readonlyなら見た目の編集不可はそのままにpost内容は保持される。 --}}
                     <textarea name="transcript" rows="16" x-bind:readonly="generating"
                         placeholder="{{ __('文字起こしのテキストをここに貼り付けてください') }}"
-                        class="block w-full text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('transcript') ?? $meeting->minutes_transcript }}</textarea>
+                        class="block w-full text-base sm:text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('transcript') ?? $meeting->minutes_transcript }}</textarea>
                     <x-input-error :messages="$errors->get('transcript')" class="mt-2" />
 
                     <x-primary-button x-bind:disabled="generating">
@@ -63,7 +63,7 @@
                         @csrf
                         @method('PUT')
                         <textarea name="body" rows="20"
-                            class="block w-full text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('body') ?? $meeting->minutes_body }}</textarea>
+                            class="block w-full min-h-[18rem] [field-sizing:content] text-base sm:text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('body') ?? $meeting->minutes_body }}</textarea>
                         <x-input-error :messages="$errors->get('body')" class="mt-2" />
 
                         <x-primary-button>{{ __('保存') }}</x-primary-button>

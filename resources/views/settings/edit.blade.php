@@ -46,7 +46,7 @@
                         <form method="POST" action="{{ route('billing.plan.update') }}" class="flex items-center gap-2">
                             @csrf
                             @method('PUT')
-                            <select name="plan" class="rounded-md border-ink-200 dark:border-ink-600 dark:bg-ink-900 text-sm text-ink-800 dark:text-paper-100 focus:border-leather-400 focus:ring-leather-400">
+                            <select name="plan" class="min-w-0 flex-1 sm:flex-none rounded-md border-ink-200 dark:border-ink-600 dark:bg-ink-900 text-base sm:text-sm text-ink-800 dark:text-paper-100 focus:border-leather-400 focus:ring-leather-400">
                                 @foreach (\App\Enums\OrganizationPlan::cases() as $plan)
                                     <option value="{{ $plan->value }}" @selected($organization->plan === $plan)>
                                         {{ $plan->label() }}(&yen;{{ number_format($plan->priceYen()) }}/{{ __('月') }})
@@ -203,7 +203,7 @@
                             @method('PUT')
                             <input type="hidden" name="type" value="{{ $type }}">
                             <textarea name="body" rows="12"
-                                class="block w-full text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('type') === $type ? old('body') : $invitationTemplates[$type] }}</textarea>
+                                class="block w-full min-h-[18rem] [field-sizing:content] text-base sm:text-sm font-mono border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100 rounded-md shadow-sm">{{ old('type') === $type ? old('body') : $invitationTemplates[$type] }}</textarea>
                             @if (old('type') === $type)
                                 <x-input-error :messages="$errors->get('body')" class="mt-2" />
                             @endif

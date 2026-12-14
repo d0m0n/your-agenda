@@ -39,7 +39,7 @@
     @endphp
 
     <div class="py-6 sm:py-12">
-        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
 
             {{-- 印刷した名刺を模したカード。表面(氏名・役職・連絡先)と
                  裏面(生年月日・趣味・座右の銘・SNS)を破線の区切りで分ける。
@@ -54,7 +54,7 @@
                 @endif
 
                 {{-- 表面: 氏名・役職・連絡先 --}}
-                <div class="px-8 pt-8 pb-6 sm:px-10">
+                <div class="px-6 pt-8 pb-6 sm:px-10">
                     <div class="flex items-start gap-6">
                         @if ($member->photoUrl())
                             <img src="{{ $member->photoUrl() }}" alt="" class="h-24 w-24 rounded-full object-cover shrink-0">
@@ -93,13 +93,13 @@
                             @if ($member->phone)
                                 <div class="flex items-baseline gap-2">
                                     <dt class="text-[11px] tracking-[0.15em] text-ink-400 dark:text-ink-300 uppercase">{{ __('TEL') }}</dt>
-                                    <dd class="text-ink-800 dark:text-paper-100">{{ $member->phone }}</dd>
+                                    <dd class="text-ink-800 dark:text-paper-100"><a href="tel:{{ preg_replace('/[^0-9+]/', '', $member->phone) }}" class="hover:underline">{{ $member->phone }}</a></dd>
                                 </div>
                             @endif
                             @if ($member->email)
                                 <div class="flex items-baseline gap-2 min-w-0">
                                     <dt class="text-[11px] tracking-[0.15em] text-ink-400 dark:text-ink-300 uppercase">{{ __('MAIL') }}</dt>
-                                    <dd class="text-ink-800 dark:text-paper-100 truncate">{{ $member->email }}</dd>
+                                    <dd class="min-w-0 break-all text-ink-800 dark:text-paper-100"><a href="mailto:{{ $member->email }}" class="hover:underline">{{ $member->email }}</a></dd>
                                 </div>
                             @endif
                         </dl>
@@ -108,7 +108,7 @@
 
                 {{-- 裏面: 生年月日・趣味・座右の銘・SNS --}}
                 @if ($hasBackNotes)
-                    <div class="border-t border-dashed border-paper-200 dark:border-ink-600 bg-paper-200/40 dark:bg-ink-900/30 px-8 py-6 sm:px-10 space-y-5">
+                    <div class="border-t border-dashed border-paper-200 dark:border-ink-600 bg-paper-200/40 dark:bg-ink-900/30 px-6 py-6 sm:px-10 space-y-5">
                         @if ($member->birth_date || $member->gender)
                             <dl class="flex flex-wrap gap-x-10 gap-y-2 text-sm">
                                 @if ($member->birth_date)
@@ -159,9 +159,9 @@
                 @endif
             </div>
 
-            <div class="mt-4 flex items-center justify-between text-sm">
+            <div class="mt-2 flex items-center justify-between text-sm">
                 @if ($previousMember)
-                    <a href="{{ route('members.show', $previousMember) }}" class="text-leather-500 dark:text-leather-200 hover:underline">
+                    <a href="{{ route('members.show', $previousMember) }}" class="inline-block py-2 text-leather-500 dark:text-leather-200 hover:underline">
                         {{ __('← 前のメンバー') }}
                     </a>
                 @else
@@ -169,7 +169,7 @@
                 @endif
 
                 @if ($nextMember)
-                    <a href="{{ route('members.show', $nextMember) }}" class="text-leather-500 dark:text-leather-200 hover:underline">
+                    <a href="{{ route('members.show', $nextMember) }}" class="inline-block py-2 text-leather-500 dark:text-leather-200 hover:underline">
                         {{ __('次のメンバー →') }}
                     </a>
                 @endif
