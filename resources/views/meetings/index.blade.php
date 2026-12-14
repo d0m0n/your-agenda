@@ -35,14 +35,14 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                                    <a href="{{ $sortUrl('name') }}" class="hover:text-gray-700 dark:hover:text-gray-200">{{ __('会議名') }}{{ $sortIcon('name') }}</a>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                    <a href="{{ $sortUrl('name') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('会議名') }}{{ $sortIcon('name') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                                    <a href="{{ $sortUrl('held_at') }}" class="hover:text-gray-700 dark:hover:text-gray-200">{{ __('開催日時') }}{{ $sortIcon('held_at') }}</a>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                    <a href="{{ $sortUrl('held_at') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('開催日時') }}{{ $sortIcon('held_at') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                                    <a href="{{ $sortUrl('location') }}" class="hover:text-gray-700 dark:hover:text-gray-200">{{ __('開催場所') }}{{ $sortIcon('location') }}</a>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                    <a href="{{ $sortUrl('location') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('開催場所') }}{{ $sortIcon('location') }}</a>
                                 </th>
                                 <th class="px-6 py-3"></th>
                             </tr>
@@ -50,9 +50,9 @@
                         <tbody class="bg-paper-50 dark:bg-ink-800 divide-y divide-paper-200 dark:divide-ink-700">
                             @forelse ($meetings as $meeting)
                                 <tr x-data x-on:click="window.location = '{{ route('meetings.show', $meeting) }}'" class="cursor-pointer hover:bg-paper-200/40 dark:hover:bg-ink-700/50 transition-colors">
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100">{{ $meeting->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ $meeting->scheduleLabel() }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ $meeting->location }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $meeting->name }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->location }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-right text-sm space-x-3" x-on:click.stop>
                                         @can('manage')
                                             <a href="{{ route('meetings.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</a>
@@ -70,7 +70,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-gray-500 dark:text-gray-400">{{ __('登録されている会議はありません。') }}</td>
+                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('登録されている会議はありません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

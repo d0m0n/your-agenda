@@ -48,11 +48,11 @@
                         </h1>
                         <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-2 text-sm">
                             <div class="flex items-baseline gap-2">
-                                <dt class="text-gray-500 dark:text-gray-400">{{ __('開催日時') }}</dt>
+                                <dt class="text-ink-400 dark:text-ink-200">{{ __('開催日時') }}</dt>
                                 <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->scheduleLabel() ?? '-' }}</dd>
                             </div>
                             <div class="flex items-baseline gap-2">
-                                <dt class="text-gray-500 dark:text-gray-400">{{ __('開催場所') }}</dt>
+                                <dt class="text-ink-400 dark:text-ink-200">{{ __('開催場所') }}</dt>
                                 <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->location ?? '-' }}</dd>
                             </div>
                         </dl>
@@ -73,7 +73,7 @@
                                             @endif
                                         </p>
                                         @if ($item->assigneeLabel())
-                                            <p class="text-sm text-gray-500 dark:text-gray-400 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
+                                            <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
                                         @endif
                                     </div>
 
@@ -90,7 +90,7 @@
                                                         @endif
                                                     </p>
                                                     @if ($child->assigneeLabel())
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
+                                                        <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
                                                     @endif
                                                 </li>
                                             @endforeach
@@ -98,7 +98,7 @@
                                     @endif
                                 </li>
                             @empty
-                                <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('次第はまだ登録されていません。') }}</p>
+                                <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
                             @endforelse
                         </ol>
                     </div>

@@ -3,7 +3,7 @@
     $value = fn (string $field) => old($field, $m?->{$field});
 @endphp
 
-<p class="text-xs text-gray-500 dark:text-gray-400">
+<p class="text-xs text-ink-400 dark:text-ink-200">
     <span class="text-red-600 dark:text-red-400">*</span> {{ __('は必須項目です。') }}
 </p>
 
@@ -35,7 +35,7 @@
 
     <div>
         <x-input-label for="position_id" :value="__('役職')" />
-        <select id="position_id" name="position_id" class="mt-1 block w-full border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
+        <select id="position_id" name="position_id" class="mt-1 block w-full border-ink-200 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
             <option value="">{{ __('未設定') }}</option>
             @foreach ($positions as $position)
                 <option value="{{ $position->id }}" @selected(old('position_id', $m?->position_id) == $position->id)>{{ $position->name }}</option>
@@ -46,13 +46,13 @@
 
     <div>
         <x-input-label for="department_id" :value="__('所属部署')" />
-        <select id="department_id" name="department_id" class="mt-1 block w-full border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
+        <select id="department_id" name="department_id" class="mt-1 block w-full border-ink-200 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
             <option value="">{{ __('未設定') }}</option>
             @foreach ($departments as $department)
                 <option value="{{ $department->id }}" @selected(old('department_id', $m?->department_id) == $department->id)>{{ $department->name }}</option>
             @endforeach
         </select>
-        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('小委員会・小会議など、組織内の所属部署です。') }}</p>
+        <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">{{ __('小委員会・小会議など、組織内の所属部署です。') }}</p>
         <x-input-error :messages="$errors->get('department_id')" class="mt-2" />
     </div>
 
@@ -65,7 +65,7 @@
     <div>
         <x-input-label for="gender" :value="__('性別')" />
         @php $gender = old('gender', $m?->gender); @endphp
-        <select id="gender" name="gender" class="mt-1 block w-full border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
+        <select id="gender" name="gender" class="mt-1 block w-full border-ink-200 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm">
             <option value="">{{ __('未設定') }}</option>
             <option value="male" @selected($gender === 'male')>{{ __('男性') }}</option>
             <option value="female" @selected($gender === 'female')>{{ __('女性') }}</option>
@@ -140,8 +140,8 @@
             <img src="{{ $m->photoUrl() }}" alt="" class="mt-2 h-20 w-20 rounded-full object-cover">
         @endif
         <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"
-            class="mt-2 block w-full text-sm text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 rounded-md cursor-pointer focus:outline-none" />
-        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ __('jpg / png / webp形式。自動でリサイズされます。') }}</p>
+            class="mt-2 block w-full text-sm text-ink-800 dark:text-paper-100 border border-ink-200 dark:border-ink-600 rounded-md cursor-pointer file:mr-3 file:px-3 file:py-1.5 file:border-0 file:rounded-l-md file:bg-ink-50 file:text-ink-600 hover:file:bg-ink-100 dark:file:bg-ink-700 dark:file:text-paper-100 dark:hover:file:bg-ink-600 focus:outline-none" />
+        <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">{{ __('jpg / png / webp形式。自動でリサイズされます。') }}</p>
         <x-input-error :messages="$errors->get('photo')" class="mt-2" />
     </div>
 </div>

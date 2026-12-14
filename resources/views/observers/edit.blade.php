@@ -15,7 +15,7 @@
                     @include('observers._form', ['observer' => $observer])
 
                     <div class="flex items-center justify-end gap-4">
-                        <a href="{{ route('observers.index') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">{{ __('キャンセル') }}</a>
+                        <a href="{{ route('observers.index') }}" class="text-sm text-ink-500 dark:text-ink-200 hover:underline">{{ __('キャンセル') }}</a>
                         <x-primary-button>{{ __('更新') }}</x-primary-button>
                     </div>
                 </form>

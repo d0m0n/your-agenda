@@ -18,7 +18,7 @@
                         {{ __('削除') }}
                     </x-confirm-delete-button>
                 @endcan
-                <a href="{{ route('members.index') }}" class="text-gray-500 dark:text-gray-400 hover:underline">
+                <a href="{{ route('members.index') }}" class="text-ink-400 dark:text-ink-200 hover:underline">
                     {{ __('一覧に戻る') }}
                 </a>
             </div>
@@ -69,10 +69,10 @@
                                 {{ $member->name }}
                             </h1>
                             @if ($member->name_kana || $member->name_romaji)
-                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 tracking-wide">
+                                <p class="mt-1 text-xs text-ink-400 dark:text-ink-200 tracking-wide">
                                     {{ $member->name_kana }}
                                     @if ($member->name_romaji)
-                                        <span class="italic text-gray-400 dark:text-gray-500">{{ $member->name_kana ? '・' : '' }}{{ $member->name_romaji }}</span>
+                                        <span class="italic text-ink-300 dark:text-ink-300">{{ $member->name_kana ? '・' : '' }}{{ $member->name_romaji }}</span>
                                     @endif
                                 </p>
                             @endif
@@ -92,13 +92,13 @@
                         <dl class="mt-6 pt-6 border-t border-dashed border-paper-200 dark:border-ink-600 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
                             @if ($member->phone)
                                 <div class="flex items-baseline gap-2">
-                                    <dt class="text-[11px] tracking-[0.15em] text-gray-400 dark:text-gray-500 uppercase">{{ __('TEL') }}</dt>
+                                    <dt class="text-[11px] tracking-[0.15em] text-ink-300 dark:text-ink-300 uppercase">{{ __('TEL') }}</dt>
                                     <dd class="text-ink-800 dark:text-paper-100">{{ $member->phone }}</dd>
                                 </div>
                             @endif
                             @if ($member->email)
                                 <div class="flex items-baseline gap-2 min-w-0">
-                                    <dt class="text-[11px] tracking-[0.15em] text-gray-400 dark:text-gray-500 uppercase">{{ __('MAIL') }}</dt>
+                                    <dt class="text-[11px] tracking-[0.15em] text-ink-300 dark:text-ink-300 uppercase">{{ __('MAIL') }}</dt>
                                     <dd class="text-ink-800 dark:text-paper-100 truncate">{{ $member->email }}</dd>
                                 </div>
                             @endif
@@ -113,7 +113,7 @@
                             <dl class="flex flex-wrap gap-x-10 gap-y-2 text-sm">
                                 @if ($member->birth_date)
                                     <div class="flex items-baseline gap-2">
-                                        <dt class="text-gray-500 dark:text-gray-400">{{ __('生年月日') }}</dt>
+                                        <dt class="text-ink-400 dark:text-ink-200">{{ __('生年月日') }}</dt>
                                         <dd class="font-medium text-ink-800 dark:text-paper-100">
                                             {{ $member->birth_date->format('Y年n月j日') }}(満{{ $member->birth_date->age }}歳)
                                         </dd>
@@ -121,7 +121,7 @@
                                 @endif
                                 @if ($member->gender)
                                     <div class="flex items-baseline gap-2">
-                                        <dt class="text-gray-500 dark:text-gray-400">{{ __('性別') }}</dt>
+                                        <dt class="text-ink-400 dark:text-ink-200">{{ __('性別') }}</dt>
                                         <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $genderLabels[$member->gender] ?? $member->gender }}</dd>
                                     </div>
                                 @endif
@@ -130,21 +130,21 @@
 
                         @if ($member->hobby)
                             <div>
-                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-gray-500 dark:text-gray-400 uppercase mb-1">{{ __('趣味') }}</h3>
+                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-ink-400 dark:text-ink-200 uppercase mb-1">{{ __('趣味') }}</h3>
                                 <p class="text-sm text-ink-800 dark:text-paper-100">{{ $member->hobby }}</p>
                             </div>
                         @endif
 
                         @if ($member->motto)
                             <div class="border-l-2 border-leather-400 pl-4">
-                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-gray-500 dark:text-gray-400 uppercase mb-1">{{ __('座右の銘') }}</h3>
+                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-ink-400 dark:text-ink-200 uppercase mb-1">{{ __('座右の銘') }}</h3>
                                 <p class="font-serif italic text-ink-700 dark:text-paper-200">「{{ $member->motto }}」</p>
                             </div>
                         @endif
 
                         @if ($snsAccounts)
                             <div>
-                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-gray-500 dark:text-gray-400 uppercase mb-2">{{ __('SNS') }}</h3>
+                                <h3 class="text-[11px] font-semibold tracking-[0.15em] text-ink-400 dark:text-ink-200 uppercase mb-2">{{ __('SNS') }}</h3>
                                 <div class="flex flex-wrap gap-2">
                                     @foreach ($snsAccounts as $label => $value)
                                         <span class="inline-flex items-center gap-1.5 text-xs bg-paper-50 dark:bg-ink-800 border border-brass-300/60 dark:border-ink-600 rounded-full pl-2.5 pr-3 py-1">

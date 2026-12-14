@@ -1004,6 +1004,17 @@
   `dark:bg-ink-900`を使うと背景と一体化して見えなくなる点に注意
   (カード本体は`dark:bg-ink-800`、それより目立たせたい見出し帯は
   `dark:bg-ink-700`を使う)
+- ビュー全体からgray-*系を一掃済み(約700箇所)。置き換えの対応表は、
+  ライト: gray-100→ink-50 / 200→ink-100 / 300→ink-200 / 400→ink-300 /
+  500→ink-400 / 600→ink-500 / 700→ink-600 / 800→ink-700 / 900→ink-800
+  (bg-gray-50はpaper-100)、ダーク(文字色): gray-100・200→paper-100 /
+  300→ink-100 / 400→ink-200 / 500→ink-300。ink-300・ink-500はこのために
+  tailwind.config.jsへ追加した中間色。ダークモードの枠線は、区切り線は
+  `dark:border-ink-700`、入力欄・チェックボックス・次第項目の枠など
+  「囲み」は`dark:border-ink-600`(x-text-inputと同じ)を使う。
+  ファイル選択欄の標準ボタンも`file:`バリアントでブランド色にしている
+- `tests/Feature/BrandColorTokensTest.php`がビュー内のgray-*の再混入を
+  検出する(emails/exportsはTailwindのビルド対象外のため除外)
 
 ## 実装の推奨順序
 1. organizations / role / マルチテナント基盤(既存sitesにorganization_id追加) ✅

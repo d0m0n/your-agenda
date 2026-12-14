@@ -10,7 +10,7 @@
                 <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-300 hover:underline">
                     {{ __('印刷 / PDF保存') }}
                 </button>
-                <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-gray-500 dark:text-gray-400 hover:underline">
+                <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-ink-400 dark:text-ink-200 hover:underline">
                     {{ __('編集に戻る') }}
                 </a>
             </div>

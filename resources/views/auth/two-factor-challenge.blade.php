@@ -2,10 +2,10 @@
     <div x-data="{ useRecoveryCode: false }">
         <div class="mb-8">
             <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('二段階認証') }}</h1>
-            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" x-show="! useRecoveryCode">
+            <p class="mt-2 text-sm text-ink-400 dark:text-ink-200" x-show="! useRecoveryCode">
                 {{ __('認証アプリに表示されている6桁のコードを入力してください。') }}
             </p>
-            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" x-show="useRecoveryCode" x-cloak>
+            <p class="mt-2 text-sm text-ink-400 dark:text-ink-200" x-show="useRecoveryCode" x-cloak>
                 {{ __('発行済みのリカバリーコードを1つ入力してください。') }}
             </p>
         </div>

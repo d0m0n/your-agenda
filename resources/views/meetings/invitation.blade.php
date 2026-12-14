@@ -9,24 +9,24 @@
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6" x-data="{ tab: 'pdf' }">
-                <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('案内文作成') }}</h3>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">{{ __('会議情報から自動作成した例文です。内容を手直ししてから保存できます。') }}</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-1">{{ __('案内文作成') }}</h3>
+                <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">{{ __('会議情報から自動作成した例文です。内容を手直ししてから保存できます。') }}</p>
+                <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">
                     {{ __('PDF案内文では、行の先頭に') }} <span class="font-mono">&gt;&gt;</span> {{ __('を付けると、その行だけ右揃えで表示されます(差出人情報など)。') }}
                 </p>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">
                     {{ __('行に') }} <span class="font-mono">[改ページ]</span> {{ __('とだけ書くと、印刷時にそこで強制的にページを分けます(複数日程・複数プログラムの長い案内文向け)。') }}
                 </p>
 
                 <div class="flex gap-1 border-b border-paper-200 dark:border-ink-700 mb-4">
                     <button type="button" @click="tab = 'pdf'"
-                        :class="tab === 'pdf' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-gray-500 dark:text-gray-400'"
+                        :class="tab === 'pdf' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-ink-400 dark:text-ink-200'"
                         class="px-4 py-2 text-sm font-medium border-b-2 -mb-px">{{ __('PDF案内文') }}</button>
                     <button type="button" @click="tab = 'email'"
-                        :class="tab === 'email' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-gray-500 dark:text-gray-400'"
+                        :class="tab === 'email' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-ink-400 dark:text-ink-200'"
                         class="px-4 py-2 text-sm font-medium border-b-2 -mb-px">{{ __('メール本文') }}</button>
                     <button type="button" @click="tab = 'line'"
-                        :class="tab === 'line' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-gray-500 dark:text-gray-400'"
+                        :class="tab === 'line' ? 'border-leather-500 text-leather-500 dark:text-leather-300' : 'border-transparent text-ink-400 dark:text-ink-200'"
                         class="px-4 py-2 text-sm font-medium border-b-2 -mb-px">{{ __('LINE本文') }}</button>
                 </div>
 

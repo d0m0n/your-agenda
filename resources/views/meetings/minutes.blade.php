@@ -22,8 +22,8 @@
             @endif
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('文字起こしから議事録を生成') }}</h3>
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-1">{{ __('文字起こしから議事録を生成') }}</h3>
+                <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">
                     {{ __('会議の文字起こしテキストを貼り付けると、次第・議案ファイル・資料の内容とあわせてAIが議事録のドラフトを作成します(プラスプラン限定機能)。') }}
                 </p>
 
@@ -48,13 +48,13 @@
             @if ($meeting->minutes_body)
                 <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
                     <div class="flex items-center justify-between mb-1">
-                        <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('生成された議事録(編集できます)') }}</h3>
+                        <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100">{{ __('生成された議事録(編集できます)') }}</h3>
                         <a href="{{ route('meetings.minutes.pdf', $meeting) }}" target="_blank" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">
                             {{ __('印刷 / PDF保存') }}
                         </a>
                     </div>
                     @if ($meeting->minutes_generated_at)
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                        <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">
                             {{ __('生成日時') }}: {{ $meeting->minutes_generated_at->jst()->format('Y-m-d H:i') }}
                         </p>
                     @endif

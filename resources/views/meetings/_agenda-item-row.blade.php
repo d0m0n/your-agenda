@@ -9,12 +9,12 @@
 
 <div x-data="{ editing: false }" id="agenda-item-{{ $item->id }}"
     @if ($highlighted) data-agenda-highlight @endif
-    class="border border-gray-200 dark:border-gray-700 rounded-md p-4 scroll-mt-24 {{ $nested ? 'bg-gray-50 dark:bg-gray-900/40' : '' }} {{ $highlighted ? 'agenda-item-highlight' : '' }}">
+    class="border border-ink-100 dark:border-ink-600 rounded-md p-4 scroll-mt-24 {{ $nested ? 'bg-paper-100 dark:bg-ink-900/40' : '' }} {{ $highlighted ? 'agenda-item-highlight' : '' }}">
     <div x-show="!editing" class="flex items-center justify-between gap-4">
         <div>
-            <p class="text-sm font-medium text-gray-900 dark:text-gray-100">{{ $number }}. {{ $item->title }}</p>
+            <p class="text-sm font-medium text-ink-800 dark:text-paper-100">{{ $number }}. {{ $item->title }}</p>
             @if ($item->assigneeLabel() || $linkTitle)
-                <p class="text-xs text-gray-500 dark:text-gray-400">
+                <p class="text-xs text-ink-400 dark:text-ink-200">
                     @if ($item->assigneeLabel())
                         {{ __('担当者') }}: {{ $item->assigneeLabel() }}
                     @endif
@@ -28,11 +28,11 @@
         <div class="flex items-center gap-2 shrink-0">
             <form method="POST" action="{{ route('agenda-items.move-up', [$meeting, $item]) }}">
                 @csrf
-                <button type="submit" @if($isFirst) disabled class="opacity-30" @endif class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&uarr;</button>
+                <button type="submit" @if($isFirst) disabled class="opacity-30" @endif class="text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">&uarr;</button>
             </form>
             <form method="POST" action="{{ route('agenda-items.move-down', [$meeting, $item]) }}">
                 @csrf
-                <button type="submit" @if($isLast) disabled class="opacity-30" @endif class="text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">&darr;</button>
+                <button type="submit" @if($isLast) disabled class="opacity-30" @endif class="text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">&darr;</button>
             </form>
             @unless ($linkTitle)
                 <button type="button" @click="$dispatch('agenda-upload-for', { id: {{ $item->id }} })"

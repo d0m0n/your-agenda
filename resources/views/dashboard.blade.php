@@ -40,7 +40,7 @@
                 @if ($isNewOrganization)
                     <div class="rounded-lg border border-dashed border-leather-300 dark:border-leather-600 bg-leather-50 dark:bg-leather-700/10 p-6">
                         <h3 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ __('ようこそ、「あなた(の)次第」へ') }}</h3>
-                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{{ __('まずは以下から始めてみましょう。') }}</p>
+                        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">{{ __('まずは以下から始めてみましょう。') }}</p>
                         <ol class="mt-4 space-y-3">
                             <li class="flex items-center gap-3">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leather-500 text-xs font-medium text-white">1</span>
@@ -78,7 +78,7 @@
                                         <a href="{{ route('meetings.show', $meeting) }}" class="text-sm font-medium text-ink-700 dark:text-paper-100 hover:text-leather-500 dark:hover:text-leather-300 hover:underline">
                                             {{ $meeting->name }}
                                         </a>
-                                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                                        <p class="text-xs text-ink-400 dark:text-ink-200">
                                             {{ $meeting->scheduleLabel() }}
                                             @if ($meeting->location)
                                                 ・{{ $meeting->location }}
@@ -86,7 +86,7 @@
                                         </p>
                                     </li>
                                 @empty
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('予定なし') }}</p>
+                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('予定なし') }}</p>
                                 @endforelse
                             </ul>
                             @can('manage')
@@ -112,7 +112,7 @@
                                     src="https://calendar.google.com/calendar/embed?src={{ urlencode($organization->google_calendar_id) }}&ctz=Asia%2FTokyo&showTitle=0&showNav=0&showTabs=0&showCalendars=0&showPrint=0&showTz=0"
                                     class="w-full h-[360px] border border-paper-200 dark:border-ink-700 rounded-md" loading="lazy"></iframe>
                             @else
-                                <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Googleカレンダーが設定されていません。') }}</p>
+                                <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('Googleカレンダーが設定されていません。') }}</p>
                                 @can('manage')
                                     <a href="{{ route('settings.edit') }}" class="mt-2 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('基本設定で設定する') }}</a>
                                 @endcan
@@ -139,10 +139,10 @@
                                         @if ($member->photoUrl())
                                             <img src="{{ $member->photoUrl() }}" alt="" class="h-8 w-8 rounded-full object-cover @if($isToday) ring-2 ring-brass-400 @endif">
                                         @else
-                                            <div class="h-8 w-8 rounded-full bg-gray-200 dark:bg-ink-700 @if($isToday) ring-2 ring-brass-400 @endif"></div>
+                                            <div class="h-8 w-8 rounded-full bg-ink-100 dark:bg-ink-700 @if($isToday) ring-2 ring-brass-400 @endif"></div>
                                         @endif
                                         <span class="text-ink-800 dark:text-paper-100 @if($isToday) font-semibold @endif">{{ $member->name }}</span>
-                                        <span class="text-gray-500 dark:text-gray-400">
+                                        <span class="text-ink-400 dark:text-ink-200">
                                             ({{ $member->birth_date->format('n/j') }}・{{ now()->year - $member->birth_date->year }}{{ __('歳') }})
                                         </span>
                                         @if ($isToday)
@@ -152,7 +152,7 @@
                                         @endif
                                     </li>
                                 @empty
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('今月誕生日のメンバーはいません。') }}</p>
+                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('今月誕生日のメンバーはいません。') }}</p>
                                 @endforelse
                             </ul>
                             @can('manage')
@@ -179,7 +179,7 @@
                                         <a href="{{ route('materials.download', $material) }}" class="text-leather-500 dark:text-leather-300 hover:underline text-xs font-medium">{{ __('ダウンロード') }}</a>
                                     </li>
                                 @empty
-                                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('資料はまだありません。') }}</p>
+                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('資料はまだありません。') }}</p>
                                 @endforelse
                             </ul>
                             <a href="{{ route('materials.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('すべて見る') }}</a>

@@ -28,7 +28,7 @@
 
                 <div>
                     <x-input-label for="filter_status" :value="__('状態')" />
-                    <select id="filter_status" name="status" class="mt-1 block border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm text-sm">
+                    <select id="filter_status" name="status" class="mt-1 block border-ink-200 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm text-sm">
                         <option value="" @selected(($filters['status'] ?? '') === '')>{{ __('すべて') }}</option>
                         <option value="unhandled" @selected(($filters['status'] ?? '') === 'unhandled')>{{ __('未対応') }}</option>
                         <option value="handled" @selected(($filters['status'] ?? '') === 'handled')>{{ __('対応済み') }}</option>
@@ -37,7 +37,7 @@
 
                 <div>
                     <x-input-label for="filter_category" :value="__('種類')" />
-                    <select id="filter_category" name="category" class="mt-1 block border-gray-300 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm text-sm">
+                    <select id="filter_category" name="category" class="mt-1 block border-ink-200 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-100 rounded-md shadow-sm text-sm">
                         <option value="" @selected(($filters['category'] ?? '') === '')>{{ __('すべて') }}</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->value }}" @selected(($filters['category'] ?? '') === $category->value)>{{ $category->label() }}</option>
@@ -53,7 +53,7 @@
                 <div class="flex gap-2">
                     <x-primary-button type="submit">{{ __('絞り込む') }}</x-primary-button>
                     @if (array_filter($filters))
-                        <a href="{{ route('admin.inquiries.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:underline self-center">{{ __('条件をクリア') }}</a>
+                        <a href="{{ route('admin.inquiries.index') }}" class="text-sm text-ink-400 dark:text-ink-200 hover:underline self-center">{{ __('条件をクリア') }}</a>
                     @endif
                 </div>
             </form>
@@ -78,7 +78,7 @@
                                     @endif
                                 </div>
                                 <h3 class="mt-2 font-serif text-base font-semibold text-ink-800 dark:text-paper-100">{{ $inquiry->subject }}</h3>
-                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">
                                     {{ $inquiry->organization?->name ?? __('(組織削除済み)') }}
                                     /
                                     {{ $inquiry->user?->name ?? __('(ユーザー削除済み)') }}
@@ -100,7 +100,7 @@
                         <p class="mt-4 text-sm text-ink-700 dark:text-paper-200 whitespace-pre-wrap">{{ $inquiry->body }}</p>
                     </div>
                 @empty
-                    <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                    <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-6 text-center text-sm text-ink-400 dark:text-ink-200">
                         {{ __('該当するお問い合わせはありません。') }}
                     </div>
                 @endforelse
