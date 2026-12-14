@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout :title="__('二段階認証')">
     <div x-data="{ useRecoveryCode: false }">
         <div class="mb-8">
             <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('二段階認証') }}</h1>

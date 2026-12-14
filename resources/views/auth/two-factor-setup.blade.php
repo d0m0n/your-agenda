@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout :title="__('二段階認証の設定')">
     <div class="mb-8">
         <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('二段階認証の設定') }}</h1>
         <p class="mt-2 text-sm text-ink-500 dark:text-ink-200">

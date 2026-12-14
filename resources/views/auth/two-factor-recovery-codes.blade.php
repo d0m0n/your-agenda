@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout :title="__('リカバリーコード')">
     <div class="mb-8">
         <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('リカバリーコード') }}</h1>
         <p class="mt-2 text-sm text-ink-500 dark:text-ink-200">

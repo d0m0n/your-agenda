@@ -1,4 +1,11 @@
-<x-guest-layout>
+<x-guest-layout :title="__('無料ではじめる')">
+    <div class="mb-8">
+        <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('無料ではじめる') }}</h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-200">
+            {{ __(':days日間、すべての機能を無料でお試しいただけます。クレジットカードの登録は不要です。', ['days' => config('billing.trial_days')]) }}
+        </p>
+    </div>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -30,7 +37,8 @@
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
-                            required autocomplete="new-password" />
+                            required autocomplete="new-password" aria-describedby="password-hint" />
+            <p id="password-hint" class="mt-1 text-xs text-ink-500 dark:text-ink-200">{{ __('8文字以上で入力してください。') }}</p>
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
@@ -61,14 +69,13 @@
             <x-input-error :messages="$errors->get('terms')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-ink-600 dark:text-ink-200 hover:text-ink-800 dark:hover:text-paper-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-800" href="{{ route('login') }}">
-                {{ __('すでにアカウントをお持ちの方はこちら') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('無料ではじめる') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="mt-6 w-full justify-center py-2.5">
+            {{ __('無料ではじめる') }}
+        </x-primary-button>
     </form>
+
+    <p class="mt-6 text-center text-sm text-ink-500 dark:text-ink-200">
+        {{ __('すでにアカウントをお持ちの方は') }}
+        <a class="text-leather-500 dark:text-leather-100 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900" href="{{ route('login') }}">{{ __('ログイン') }}</a>
+    </p>
 </x-guest-layout>

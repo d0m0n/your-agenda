@@ -1,30 +1,31 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-ink-600 dark:text-ink-200">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
+<x-guest-layout :title="__('メールアドレスの確認')">
+    <div class="mb-8">
+        <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('メールアドレスの確認') }}</h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-200">
+            {{ __('ご登録ありがとうございます。お送りしたメールのリンクを開いて、メールアドレスの確認を完了してください。メールが届かない場合は、もう一度お送りします。') }}
+        </p>
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600 dark:text-green-400">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+        <div class="mb-4 font-medium text-sm text-green-700 dark:text-green-400">
+            {{ __('確認用のリンクを、ご登録のメールアドレスにあらためてお送りしました。') }}
         </div>
     @endif
 
-    <div class="mt-4 flex items-center justify-between">
+    <div class="space-y-4">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
 
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
+            <x-primary-button class="w-full justify-center py-2.5">
+                {{ __('確認メールを再送する') }}
+            </x-primary-button>
         </form>
 
-        <form method="POST" action="{{ route('logout') }}">
+        <form method="POST" action="{{ route('logout') }}" class="text-center">
             @csrf
 
-            <button type="submit" class="underline text-sm text-ink-600 dark:text-ink-200 hover:text-ink-800 dark:hover:text-paper-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-800">
-                {{ __('Log Out') }}
+            <button type="submit" class="text-sm text-leather-500 dark:text-leather-100 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900">
+                {{ __('ログアウト') }}
             </button>
         </form>
     </div>

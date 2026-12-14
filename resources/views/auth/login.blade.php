@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout :title="__('ログイン')">
     <div class="mb-8">
         <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('ログイン') }}</h1>
         <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">{{ __('アカウント情報を入力してください。') }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded dark:bg-ink-900 border-ink-200 dark:border-ink-600 text-leather-500 shadow-sm focus:ring-leather-400 dark:focus:ring-leather-400 dark:focus:ring-offset-ink-900" name="remember">
                 <span class="ms-2 text-sm text-ink-600 dark:text-ink-200">{{ __('ログイン状態を保持する') }}</span>
@@ -48,9 +48,10 @@
         </x-primary-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-ink-500 dark:text-ink-200">
-        <a href="{{ route('register') }}" class="text-leather-500 dark:text-leather-100 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900">
-            {{ __('新しくユーザーを作成してはじめる') }}
+    <div class="mt-8 pt-6 border-t border-paper-200 dark:border-ink-700 text-center">
+        <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('はじめてご利用の方') }}</p>
+        <a href="{{ route('register') }}" class="mt-2 inline-flex w-full justify-center items-center px-4 py-2.5 rounded-md border border-ink-200 dark:border-ink-600 text-sm font-semibold text-leather-500 dark:text-leather-100 hover:bg-paper-200/60 dark:hover:bg-ink-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900 transition-colors">
+            {{ __(':days日間無料ではじめる', ['days' => config('billing.trial_days')]) }}
         </a>
-    </p>
+    </div>
 </x-guest-layout>

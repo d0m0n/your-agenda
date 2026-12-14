@@ -1,27 +1,28 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-ink-600 dark:text-ink-200">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+<x-guest-layout :title="__('パスワードの確認')">
+    <div class="mb-8">
+        <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('パスワードの確認') }}</h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-200">
+            {{ __('大切な設定を変更するため、続ける前にもう一度パスワードを入力してください。') }}
+        </p>
     </div>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
+    <form method="POST" action="{{ route('password.confirm') }}" class="space-y-5">
         @csrf
 
         <!-- Password -->
         <div>
-            <x-input-label for="password" :value="__('Password')" />
+            <x-input-label for="password" :value="__('パスワード')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
-                            required autocomplete="current-password" />
+                            required autofocus autocomplete="current-password" />
 
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
+        <x-primary-button class="w-full justify-center py-2.5">
+            {{ __('確認する') }}
+        </x-primary-button>
     </form>
 </x-guest-layout>

@@ -8,7 +8,8 @@
         @include('layouts.theme-init')
         @include('layouts._favicon')
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        {{-- 各画面は <x-guest-layout :title="..."> で画面名を渡す(タブ・ブックマークで区別できるように) --}}
+        <title>{{ $attributes->has('title') ? $attributes->get('title').' | ' : '' }}{{ config('app.name', 'Laravel') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +29,7 @@
                 <div class="pointer-events-none absolute bottom-0 left-0 h-64 w-64 -translate-x-1/3 translate-y-1/3 rounded-full bg-leather-400/15 blur-3xl"></div>
 
                 <div class="relative mx-auto w-full max-w-md">
-                    <a href="/" class="inline-flex items-center gap-2">
+                    <a href="{{ route('lp') }}" class="inline-flex items-center gap-2">
                         <x-brand-mark class="h-7 w-7 text-brass-300" />
                         <span class="text-sm font-medium tracking-[0.2em] text-paper-100/70 uppercase">Your agenda</span>
                     </a>
@@ -49,8 +50,8 @@
                     </ol>
 
                     <div class="agenda-reveal-item mt-10" data-reveal-order="4">
-                        <p class="font-serif text-4xl font-semibold leading-tight text-paper-100 sm:text-5xl">
-                            すべては、<br class="hidden sm:block">あなた次第。
+                        <p class="font-serif text-3xl font-semibold leading-tight text-paper-100 sm:text-5xl">
+                            すべては、<br>あなた次第。
                         </p>
                         <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper-100/60">
                             会議・次第・メンバー・資料を、ひとつの場所で。<br>
