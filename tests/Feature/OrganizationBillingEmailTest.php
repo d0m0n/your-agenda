@@ -29,6 +29,14 @@ class OrganizationBillingEmailTest extends TestCase
             ->assertDontSee('請求先メールアドレス');
     }
 
+    public function test_privacy_policy_no_longer_lists_billing_email(): void
+    {
+        $this->get('/legal/privacy')
+            ->assertOk()
+            ->assertSee('組織情報: 組織名、Googleカレンダーの設定情報等')
+            ->assertDontSee('請求先メールアドレス');
+    }
+
     public function test_billing_email_submitted_to_settings_is_ignored(): void
     {
         [$organization, $general] = $this->createTenant();
