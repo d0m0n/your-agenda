@@ -2,17 +2,17 @@
     <x-slot name="title">{{ $meeting->organization->name }}の次第 | {{ $meeting->name }}の案内文</x-slot>
 
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
                 {{ __('PDF案内文') }}: {{ $meeting->name }}
             </h2>
-            <div class="print-hidden flex items-center gap-4 text-sm">
-                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-200 hover:underline">
-                    {{ __('印刷 / PDF保存') }}
-                </button>
+            <div class="print-hidden flex items-center gap-4 text-sm shrink-0">
                 <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-ink-500 dark:text-ink-200 hover:underline">
-                    {{ __('編集に戻る') }}
+                    &larr; {{ __('編集に戻る') }}
                 </a>
+                <x-primary-button type="button" onclick="window.print()">
+                    {{ __('印刷 / PDF保存') }}
+                </x-primary-button>
             </div>
         </div>
     </x-slot>

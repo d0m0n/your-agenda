@@ -33,6 +33,21 @@ class MeetingInvitationTest extends TestCase
         $response->assertSee('【7月定例会のご案内】'); // line template marker
     }
 
+    public function test_edit_page_offers_share_buttons_for_email_and_line_only(): void
+    {
+        [$organization, $general] = $this->createTenant();
+        $meeting = Meeting::factory()->for($organization, 'organization')->create();
+
+        $response = $this->actingAs($general)->get(route('meetings.invitation.edit', $meeting));
+
+        // スマホでは共有シートからメール・LINEアプリへ直接渡せる
+        $response->assertOk();
+        $response->assertSee('メールなどで共有');
+        $response->assertSee('LINEなどで共有');
+        // PDF案内文専用の書き方(>>・[改ページ])の説明はPDFタブ内にだけ出す
+        $response->assertSeeInOrder(['[改ページ]', 'name="body"', 'メールなどで共有'], false);
+    }
+
     public function test_manager_can_save_custom_invitation_text(): void
     {
         [$organization, $general] = $this->createTenant();
