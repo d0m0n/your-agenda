@@ -2,11 +2,8 @@
     <x-slot name="title">{{ $meeting->organization->name }}の次第 | {{ $meeting->name }}</x-slot>
 
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
-                {{ $meeting->name }}
-            </h2>
-            <div class="print-hidden flex items-center gap-4 text-sm">
+        <x-meeting-header :meeting="$meeting">
+            <x-slot name="actions">
                 <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-300 hover:underline">
                     {{ __('印刷') }}
                 </button>
@@ -18,23 +15,12 @@
                     <button type="button" x-data x-on:click="$dispatch('open-modal', 'share-meeting-link')" class="text-leather-500 dark:text-leather-300 hover:underline">
                         {{ __('共有') }}
                     </button>
-                    <a href="{{ route('meetings.agenda', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                        {{ __('次第を編集') }}
-                    </a>
-                    <a href="{{ route('meetings.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                        {{ __('会議情報を編集') }}
-                    </a>
                     <a href="{{ route('meetings.export', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
                         {{ __('ダウンロード') }}
                     </a>
-                    @can('plus')
-                        <a href="{{ route('meetings.minutes.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                            {{ __('議事録を作成') }}
-                        </a>
-                    @endcan
                 @endcan
-            </div>
-        </div>
+            </x-slot>
+        </x-meeting-header>
     </x-slot>
 
     @if ($meeting->headerImageUrl())

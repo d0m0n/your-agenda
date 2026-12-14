@@ -2,14 +2,7 @@
     <x-slot name="title">{{ $meeting->organization->name }}の次第 | {{ $meeting->name }}の議事録</x-slot>
 
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
-                {{ __('議事録を作成') }}: {{ $meeting->name }}
-            </h2>
-            <a href="{{ route('meetings.show', $meeting) }}" class="text-sm text-gray-500 dark:text-gray-400 hover:underline">
-                {{ __('次第に戻る') }}
-            </a>
-        </div>
+        <x-meeting-header :meeting="$meeting" />
     </x-slot>
 
     <div class="py-12">

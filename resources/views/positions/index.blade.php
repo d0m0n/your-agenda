@@ -2,12 +2,13 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
-                {{ __('役職管理') }}
+                {{ __('メンバー管理') }}
             </h2>
             <a href="{{ route('positions.create') }}" class="inline-flex items-center px-4 py-2 bg-ink-800 dark:bg-brass-400 border border-transparent rounded-md font-semibold text-xs text-white dark:text-ink-900 uppercase tracking-widest hover:bg-ink-700 dark:hover:bg-brass-300 focus:outline-none focus:ring-2 focus:ring-leather-400 focus:ring-offset-2 dark:focus:ring-offset-ink-800 transition">
                 {{ __('新規登録') }}
             </a>
         </div>
+        @include('members._tabs')
     </x-slot>
 
     <div class="py-12">

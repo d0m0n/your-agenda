@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
             <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
-                {{ __('メンバー一覧') }}
+                @can('manage') {{ __('メンバー管理') }} @else {{ __('メンバー一覧') }} @endcan
             </h2>
             <div class="flex items-center gap-4">
                 <div x-data class="inline-flex rounded-md border border-paper-200 dark:border-ink-700 overflow-hidden text-sm">
@@ -24,6 +24,7 @@
                 @endcan
             </div>
         </div>
+        @include('members._tabs')
     </x-slot>
 
     @php

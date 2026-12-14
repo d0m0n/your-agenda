@@ -2,22 +2,7 @@
     <x-slot name="title">{{ $meeting->organization->name }}の次第 | {{ $meeting->name }}</x-slot>
 
     <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
-                {{ __('会議情報編集') }}: {{ $meeting->name }}
-            </h2>
-            <div class="flex items-center gap-4 text-sm">
-                <a href="{{ route('meetings.agenda', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                    {{ __('次第を編集') }}
-                </a>
-                <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                    {{ __('案内文作成') }}
-                </a>
-                <a href="{{ route('meetings.show', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
-                    {{ __('会議画面を見る') }}
-                </a>
-            </div>
-        </div>
+        <x-meeting-header :meeting="$meeting" />
     </x-slot>
 
     <div class="py-12">

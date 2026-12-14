@@ -22,13 +22,7 @@
                         <x-nav-link :href="route('meetings.index')" :active="request()->routeIs('meetings.*')">
                             {{ __('会議管理') }}
                         </x-nav-link>
-                        <x-nav-link :href="route('positions.index')" :active="request()->routeIs('positions.*')">
-                            {{ __('役職管理') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
-                            {{ __('部署管理') }}
-                        </x-nav-link>
-                        <x-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                        <x-nav-link :href="route('members.index')" :active="request()->routeIs('members.*', 'positions.*', 'departments.*')">
                             {{ __('メンバー管理') }}
                         </x-nav-link>
                         <x-nav-link :href="route('materials.index')" :active="request()->routeIs('materials.*')">
@@ -122,13 +116,7 @@
                 <x-responsive-nav-link :href="route('meetings.index')" :active="request()->routeIs('meetings.*')">
                     {{ __('会議管理') }}
                 </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('positions.index')" :active="request()->routeIs('positions.*')">
-                    {{ __('役職管理') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
-                    {{ __('部署管理') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">
+                <x-responsive-nav-link :href="route('members.index')" :active="request()->routeIs('members.*', 'positions.*', 'departments.*')">
                     {{ __('メンバー管理') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('materials.index')" :active="request()->routeIs('materials.*')">
