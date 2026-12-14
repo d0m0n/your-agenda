@@ -91,4 +91,36 @@ class NavigationStructureTest extends TestCase
             ->assertOk()
             ->assertSee(route('meetings.minutes.edit', $trialMeeting), false);
     }
+
+    public function test_meeting_list_rows_keep_agenda_edit_visible_and_group_other_actions_in_a_menu(): void
+    {
+        [$organization, $general] = $this->createTenant();
+        $meeting = Meeting::factory()->for($organization, 'organization')->create(['name' => '定例会議']);
+
+        $this->actingAs($general)->get(route('meetings.index'))
+            ->assertOk()
+            ->assertSee(route('meetings.agenda', $meeting), false)
+            ->assertSee('x-data="rowMenu"', false)
+            ->assertSeeInOrder([
+                route('meetings.edit', $meeting),
+                route('meetings.invitation.edit', $meeting),
+                route('meetings.export', $meeting),
+                "open-modal', 'delete-meeting-{$meeting->id}'",
+            ], false)
+            ->assertSee(route('meetings.destroy', $meeting), false);
+    }
+
+    public function test_observer_meeting_list_has_no_row_actions(): void
+    {
+        [$organization, , $observer] = $this->createTenant();
+        $meeting = Meeting::factory()->for($organization, 'organization')->create();
+
+        $this->actingAs($observer)->get(route('meetings.index'))
+            ->assertOk()
+            ->assertSee(route('meetings.show', $meeting), false)
+            ->assertDontSee('x-data="rowMenu"', false)
+            // meetings.destroyはmeetings.showと同じURL(メソッド違い)のため、
+            // 削除確認モーダルのIDで判定する
+            ->assertDontSee('delete-meeting-'.$meeting->id, false);
+    }
 }

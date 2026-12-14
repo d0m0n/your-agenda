@@ -53,18 +53,41 @@
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $meeting->name }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->location }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-right text-sm space-x-3" x-on:click.stop>
+                                    <td class="px-4 py-2 whitespace-nowrap text-right text-sm" x-on:click.stop>
                                         @can('manage')
-                                            <a href="{{ route('meetings.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</a>
-                                            <a href="{{ route('meetings.agenda', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('次第編集') }}</a>
-                                            <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('案内文作成') }}</a>
-                                            <a href="{{ route('meetings.export', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('ダウンロード') }}</a>
-                                            <x-confirm-delete-button
+                                            <div class="inline-flex items-center gap-1" x-data="rowMenu">
+                                                <a href="{{ route('meetings.agenda', $meeting) }}" class="inline-flex items-center px-3 py-1.5 rounded-md text-leather-500 dark:text-leather-300 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">{{ __('次第編集') }}</a>
+                                                <button type="button" x-ref="trigger" x-on:click="toggle()"
+                                                    aria-haspopup="menu" x-bind:aria-expanded="open"
+                                                    aria-label="{{ __(':name のその他の操作', ['name' => $meeting->name]) }}"
+                                                    class="p-1.5 rounded-md text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">
+                                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.5" /><circle cx="10" cy="10" r="1.5" /><circle cx="16" cy="10" r="1.5" /></svg>
+                                                </button>
+
+                                                <template x-teleport="body">
+                                                    <div x-show="open" x-ref="menu" x-cloak role="menu"
+                                                        x-on:click.outside="closeIfOutside($event)"
+                                                        x-on:keydown.escape.window="close()"
+                                                        x-bind:style="position"
+                                                        x-transition.opacity.duration.100ms
+                                                        class="fixed z-50 w-48 py-1 rounded-md shadow-lg bg-white dark:bg-ink-800 ring-1 ring-ink-100 dark:ring-ink-600 text-left">
+                                                        <x-dropdown-link role="menuitem" :href="route('meetings.edit', $meeting)">{{ __('会議情報を編集') }}</x-dropdown-link>
+                                                        <x-dropdown-link role="menuitem" :href="route('meetings.invitation.edit', $meeting)">{{ __('案内文を作成') }}</x-dropdown-link>
+                                                        <x-dropdown-link role="menuitem" :href="route('meetings.export', $meeting)">{{ __('ダウンロード') }}</x-dropdown-link>
+                                                        <div class="my-1 border-t border-ink-100 dark:border-ink-700"></div>
+                                                        <button type="button" role="menuitem"
+                                                            x-on:click="close(); $dispatch('open-modal', 'delete-meeting-{{ $meeting->id }}')"
+                                                            class="block w-full px-4 py-2 text-start text-sm leading-5 text-red-600 dark:text-red-400 hover:bg-ink-50 dark:hover:bg-ink-700 focus:outline-none focus:bg-ink-50 dark:focus:bg-ink-700">
+                                                            {{ __('削除') }}
+                                                        </button>
+                                                    </div>
+                                                </template>
+                                            </div>
+
+                                            <x-confirm-delete-modal
                                                 :id="'delete-meeting-'.$meeting->id"
                                                 :action="route('meetings.destroy', $meeting)"
-                                                :message="__('この会議を削除しますか?(次第も削除されます)')">
-                                                {{ __('削除') }}
-                                            </x-confirm-delete-button>
+                                                :message="__('「:name」を削除しますか?(次第も削除されます)', ['name' => $meeting->name])" />
                                         @endcan
                                     </td>
                                 </tr>

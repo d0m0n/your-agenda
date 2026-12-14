@@ -129,4 +129,46 @@ if (highlighted) {
     }
 }
 
+// 表の行ごとの「…」メニュー。表はoverflow-x-autoの枠の中にあり、
+// 通常のabsolute配置だと枠で切れてしまうため、メニュー本体はx-teleportで
+// bodyへ出し、ボタンの位置からfixedで配置する。画面下端に近い行では上に開く。
+Alpine.data('rowMenu', () => ({
+    open: false,
+    position: {},
+
+    init() {
+        const close = () => this.close();
+        window.addEventListener('scroll', close, true);
+        window.addEventListener('resize', close);
+    },
+
+    toggle() {
+        this.open ? this.close() : this.show();
+    },
+
+    show() {
+        const rect = this.$refs.trigger.getBoundingClientRect();
+        const menuWidth = 192;
+        const estimatedHeight = 200;
+        const left = Math.max(8, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 8));
+        const opensUp = rect.bottom + 4 + estimatedHeight > window.innerHeight && rect.top > estimatedHeight;
+
+        this.position = opensUp
+            ? { left: `${left}px`, top: 'auto', bottom: `${window.innerHeight - rect.top + 4}px` }
+            : { left: `${left}px`, top: `${rect.bottom + 4}px`, bottom: 'auto' };
+        this.open = true;
+        this.$nextTick(() => this.$refs.menu?.querySelector('[role="menuitem"]')?.focus());
+    },
+
+    close() {
+        this.open = false;
+    },
+
+    closeIfOutside(event) {
+        if (! this.$refs.trigger.contains(event.target)) {
+            this.close();
+        }
+    },
+}));
+
 Alpine.start();
