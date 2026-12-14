@@ -50,9 +50,11 @@
                                         {{ __('印刷 / PDF保存') }}
                                     </a>
                                 @else
-                                    <button type="button" @click="navigator.clipboard.writeText($el.closest('form').querySelector('textarea').value)"
+                                    <button type="button" x-data="{ copied: false }"
+                                        @click="if (await copyText($el.closest('form').querySelector('textarea').value)) { copied = true; setTimeout(() => copied = false, 2000) }"
                                         class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
-                                        {{ __('コピー') }}
+                                        <span x-show="!copied">{{ __('コピー') }}</span>
+                                        <span x-show="copied" x-cloak>{{ __('コピーしました') }}</span>
                                     </button>
                                 @endif
 

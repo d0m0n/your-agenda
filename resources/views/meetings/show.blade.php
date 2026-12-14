@@ -43,7 +43,7 @@
                             <div x-data="{ copied: false }" class="mt-3 flex flex-wrap items-center gap-2">
                                 <input type="text" readonly value="{{ $meeting->publicUrl() }}" x-ref="publicUrlInput" onclick="this.select()"
                                     class="flex-1 min-w-0 text-sm rounded-md border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100" />
-                                <button type="button" @click="navigator.clipboard.writeText($refs.publicUrlInput.value); copied = true; setTimeout(() => copied = false, 2000)"
+                                <button type="button" @click="if (await copyText($refs.publicUrlInput.value)) { copied = true; setTimeout(() => copied = false, 2000) }"
                                     class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">
                                     <span x-show="!copied">{{ __('コピー') }}</span>
                                     <span x-show="copied" x-cloak>{{ __('コピーしました') }}</span>
@@ -122,7 +122,7 @@
                                     <p class="text-sm font-medium text-ink-800 dark:text-paper-100">
                                         <span class="font-serif text-leather-500 dark:text-leather-200">{{ $index + 1 }}.</span>
                                         @if ($item->linkUrl() && $hasActiveAccess)
-                                            <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}</a>
+                                            <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}<svg class="print-hidden inline h-3.5 w-3.5 ml-0.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5" /></svg></a>
                                         @elseif ($item->linkUrl())
                                             <span class="text-ink-400 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
                                                 {{ $item->title }}
@@ -133,18 +133,18 @@
                                         @endif
                                     </p>
                                     @if ($item->assigneeLabel())
-                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
+                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0 max-w-[45%]">{{ $item->assigneeLabel() }}</p>
                                     @endif
                                 </div>
 
                                 @if ($item->children->isNotEmpty())
-                                    <ol class="mt-3 ml-6 pl-4 border-l-2 border-paper-200 dark:border-ink-700 space-y-2">
+                                    <ol class="mt-3 ml-2 pl-3 sm:ml-6 sm:pl-4 border-l-2 border-paper-200 dark:border-ink-700 space-y-2">
                                         @foreach ($item->children as $childIndex => $child)
                                             <li class="flex items-center justify-between gap-4">
                                                 <p class="text-sm text-ink-700 dark:text-paper-200">
                                                     <span class="font-serif text-leather-500 dark:text-leather-200">{{ sprintf('%02d', $childIndex + 1) }}.</span>
                                                     @if ($child->linkUrl() && $hasActiveAccess)
-                                                        <a href="{{ $child->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}</a>
+                                                        <a href="{{ $child->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}<svg class="print-hidden inline h-3.5 w-3.5 ml-0.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5" /></svg></a>
                                                     @elseif ($child->linkUrl())
                                                         <span class="text-ink-400 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
                                                             {{ $child->title }}
@@ -155,7 +155,7 @@
                                                     @endif
                                                 </p>
                                                 @if ($child->assigneeLabel())
-                                                    <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
+                                                    <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0 max-w-[45%]">{{ $child->assigneeLabel() }}</p>
                                                 @endif
                                             </li>
                                         @endforeach
@@ -177,11 +177,35 @@
                                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                                     <div>
                                         <dt class="text-ink-500 dark:text-ink-200">{{ __('Wi-Fi SSID') }}</dt>
-                                        <dd class="text-ink-800 dark:text-paper-100">{{ $meeting->wifi_ssid ?? '-' }}</dd>
+                                        <dd class="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-800 dark:text-paper-100">
+                                            <span class="font-mono break-all">{{ $meeting->wifi_ssid ?? '-' }}</span>
+                                            @if ($meeting->wifi_ssid)
+                                                {{-- 会議当日にスマホで接続する場面を想定し、タップでコピーできるようにする --}}
+                                                <button type="button" x-data="{ copied: false }"
+                                                    x-on:click="if (await copyText(@js($meeting->wifi_ssid))) { copied = true; setTimeout(() => copied = false, 2000) }"
+                                                    class="print-hidden inline-flex items-center px-2 py-1 rounded-md border border-ink-100 dark:border-ink-600 text-xs text-leather-500 dark:text-leather-200 hover:bg-paper-200/60 dark:hover:bg-ink-700"
+                                                    aria-label="{{ __(':label をコピー', ['label' => __('Wi-Fi SSID')]) }}">
+                                                    <span x-show="!copied">{{ __('コピー') }}</span>
+                                                    <span x-show="copied" x-cloak>{{ __('コピーしました') }}</span>
+                                                </button>
+                                            @endif
+                                        </dd>
                                     </div>
                                     <div>
                                         <dt class="text-ink-500 dark:text-ink-200">{{ __('Wi-Fi パスワード') }}</dt>
-                                        <dd class="text-ink-800 dark:text-paper-100">{{ $meeting->wifi_password ?? '-' }}</dd>
+                                        <dd class="flex flex-wrap items-center gap-x-3 gap-y-1 text-ink-800 dark:text-paper-100">
+                                            <span class="font-mono break-all">{{ $meeting->wifi_password ?? '-' }}</span>
+                                            @if ($meeting->wifi_password)
+                                                {{-- 会議当日にスマホで接続する場面を想定し、タップでコピーできるようにする --}}
+                                                <button type="button" x-data="{ copied: false }"
+                                                    x-on:click="if (await copyText(@js($meeting->wifi_password))) { copied = true; setTimeout(() => copied = false, 2000) }"
+                                                    class="print-hidden inline-flex items-center px-2 py-1 rounded-md border border-ink-100 dark:border-ink-600 text-xs text-leather-500 dark:text-leather-200 hover:bg-paper-200/60 dark:hover:bg-ink-700"
+                                                    aria-label="{{ __(':label をコピー', ['label' => __('Wi-Fi パスワード')]) }}">
+                                                    <span x-show="!copied">{{ __('コピー') }}</span>
+                                                    <span x-show="copied" x-cloak>{{ __('コピーしました') }}</span>
+                                                </button>
+                                            @endif
+                                        </dd>
                                     </div>
                                 </dl>
                             </div>

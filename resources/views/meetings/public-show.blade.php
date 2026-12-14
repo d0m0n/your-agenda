@@ -67,30 +67,30 @@
                                         <p class="text-sm font-medium text-ink-800 dark:text-paper-100">
                                             <span class="font-serif text-leather-500 dark:text-leather-200">{{ $index + 1 }}.</span>
                                             @if ($item->publicLinkUrl())
-                                                <a href="{{ $item->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}</a>
+                                                <a href="{{ $item->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}<svg class="print-hidden inline h-3.5 w-3.5 ml-0.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5" /></svg></a>
                                             @else
                                                 {{ $item->title }}
                                             @endif
                                         </p>
                                         @if ($item->assigneeLabel())
-                                            <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
+                                            <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0 max-w-[45%]">{{ $item->assigneeLabel() }}</p>
                                         @endif
                                     </div>
 
                                     @if ($item->children->isNotEmpty())
-                                        <ol class="mt-3 ml-6 pl-4 border-l-2 border-paper-200 dark:border-ink-700 space-y-2">
+                                        <ol class="mt-3 ml-2 pl-3 sm:ml-6 sm:pl-4 border-l-2 border-paper-200 dark:border-ink-700 space-y-2">
                                             @foreach ($item->children as $childIndex => $child)
                                                 <li class="flex items-center justify-between gap-4">
                                                     <p class="text-sm text-ink-700 dark:text-paper-200">
                                                         <span class="font-serif text-leather-500 dark:text-leather-200">{{ sprintf('%02d', $childIndex + 1) }}.</span>
                                                         @if ($child->publicLinkUrl())
-                                                            <a href="{{ $child->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}</a>
+                                                            <a href="{{ $child->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}<svg class="print-hidden inline h-3.5 w-3.5 ml-0.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5" /></svg></a>
                                                         @else
                                                             {{ $child->title }}
                                                         @endif
                                                     </p>
                                                     @if ($child->assigneeLabel())
-                                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
+                                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0 max-w-[45%]">{{ $child->assigneeLabel() }}</p>
                                                     @endif
                                                 </li>
                                             @endforeach

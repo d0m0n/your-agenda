@@ -179,7 +179,7 @@
                             'number' => $loop->iteration, 'isFirst' => $loop->first, 'isLast' => $loop->last,
                         ])
 
-                        <div class="ml-6 pl-4 border-l-2 border-ink-100 dark:border-ink-600 space-y-3"
+                        <div class="ml-2 pl-3 sm:ml-6 sm:pl-4 border-l-2 border-ink-100 dark:border-ink-600 space-y-3"
                             x-data="{ showAddChild: {{ old('parent_id') == $item->id || session('continueAdding') === 'child:'.$item->id ? 'true' : 'false' }} }">
                             @foreach ($item->children as $child)
                                 @include('meetings._agenda-item-row', [
