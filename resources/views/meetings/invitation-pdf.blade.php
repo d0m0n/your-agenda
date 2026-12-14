@@ -7,10 +7,10 @@
                 {{ __('PDF案内文') }}: {{ $meeting->name }}
             </h2>
             <div class="print-hidden flex items-center gap-4 text-sm">
-                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-300 hover:underline">
+                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-200 hover:underline">
                     {{ __('印刷 / PDF保存') }}
                 </button>
-                <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-ink-400 dark:text-ink-200 hover:underline">
+                <a href="{{ route('meetings.invitation.edit', $meeting) }}" class="text-ink-500 dark:text-ink-200 hover:underline">
                     {{ __('編集に戻る') }}
                 </a>
             </div>
@@ -79,7 +79,7 @@
                                 <p class="text-ink-600 dark:text-paper-100/70">{{ $meeting->venue_address }}</p>
                             @endif
                             @if ($mapQrCodeDataUri)
-                                <p class="mt-1 text-xs text-ink-400 dark:text-paper-100/40">{{ __('QRコードを読み取ると地図が開きます') }}</p>
+                                <p class="mt-1 text-xs text-ink-500 dark:text-paper-100/60">{{ __('QRコードを読み取ると地図が開きます') }}</p>
                             @endif
                         </div>
                     </div>

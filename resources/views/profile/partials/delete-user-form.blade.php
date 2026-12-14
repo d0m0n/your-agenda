@@ -4,7 +4,7 @@
             {{ __('アカウントの削除') }}
         </h2>
 
-        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">
+        <p class="mt-1 text-sm text-ink-600 dark:text-ink-200">
             {{ __('アカウントを削除すると、すべてのデータが完全に削除されます。削除前に、保持しておきたいデータがあれば必ずダウンロードしてください。') }}
         </p>
     </header>
@@ -23,7 +23,7 @@
                 {{ __('本当にアカウントを削除しますか?') }}
             </h2>
 
-            <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">
+            <p class="mt-1 text-sm text-ink-600 dark:text-ink-200">
                 {{ __('アカウントを削除すると、すべてのデータが完全に削除されます。削除を確定するには、パスワードを入力してください。') }}
             </p>
 

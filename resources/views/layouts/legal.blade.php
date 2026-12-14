@@ -41,12 +41,12 @@
 
         <footer class="border-t border-paper-200 dark:border-ink-700">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 flex flex-col items-center gap-3">
-                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-ink-400 dark:text-paper-100/60">
-                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">特定商取引法に基づく表記</a>
-                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">利用規約</a>
-                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">プライバシーポリシー</a>
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-ink-500 dark:text-paper-100/60">
+                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">特定商取引法に基づく表記</a>
+                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">利用規約</a>
+                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">プライバシーポリシー</a>
                 </nav>
-                <p class="text-xs text-ink-400 dark:text-paper-100/40">&copy; {{ date('Y') }} あなた(の)次第</p>
+                <p class="text-xs text-ink-500 dark:text-paper-100/60">&copy; {{ date('Y') }} あなた(の)次第</p>
             </div>
         </footer>
     </body>

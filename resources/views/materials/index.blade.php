@@ -33,7 +33,7 @@
                             </x-primary-button>
                         </div>
                     </form>
-                    <p class="mt-2 text-xs text-ink-400 dark:text-ink-200">{{ __('pdf, doc(x), xls(x), ppt(x), zip, jpg, png, gif, webp, txt, csv。最大20MB。') }}</p>
+                    <p class="mt-2 text-xs text-ink-500 dark:text-ink-200">{{ __('pdf, doc(x), xls(x), ppt(x), zip, jpg, png, gif, webp, txt, csv。最大20MB。') }}</p>
                 </div>
             @endcan
 
@@ -42,9 +42,9 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('タイトル') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('アップロード者') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('日時') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('タイトル') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('アップロード者') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('日時') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
@@ -52,8 +52,8 @@
                             @forelse ($materials as $material)
                                 <tr x-data="{ replacing: {{ old('material_id') == $material->id ? 'true' : 'false' }} }">
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $material->title }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $material->user?->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $material->user?->name }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
                                         {{ $material->created_at->jst()->format('Y-m-d H:i') }}
                                         @unless ($material->updated_at->equalTo($material->created_at))
                                             <br>
@@ -62,9 +62,9 @@
                                     </td>
                                     <td class="px-6 py-3 text-right text-sm">
                                         <div class="flex items-center justify-end gap-3">
-                                            <a href="{{ route('materials.download', $material) }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('ダウンロード') }}</a>
+                                            <a href="{{ route('materials.download', $material) }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('ダウンロード') }}</a>
                                             @can('manage')
-                                                <button type="button" @click="replacing = !replacing" class="text-xs text-ink-500 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
+                                                <button type="button" @click="replacing = !replacing" class="text-xs text-ink-600 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
                                                 <x-confirm-delete-button
                                                     :id="'delete-material-'.$material->id"
                                                     :action="route('materials.destroy', $material)"
@@ -93,7 +93,7 @@
                                                     <span x-show="uploading" x-cloak>{{ __('アップロード中…') }}</span>
                                                 </x-secondary-button>
                                             </form>
-                                            <p x-show="replacing" x-cloak class="mt-1 text-xs text-ink-400 dark:text-ink-200 text-left">
+                                            <p x-show="replacing" x-cloak class="mt-1 text-xs text-ink-500 dark:text-ink-200 text-left">
                                                 {{ __('タイトルはそのまま、ファイルの中身だけを差し替えます。') }}
                                             </p>
                                         @endcan
@@ -101,7 +101,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('資料はまだありません。') }}</td>
+                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('資料はまだありません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

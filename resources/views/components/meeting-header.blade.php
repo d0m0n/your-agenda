@@ -22,7 +22,7 @@
     }
 @endphp
 
-<a href="{{ route('meetings.index') }}" class="print-hidden inline-flex items-center gap-1 text-xs text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">
+<a href="{{ route('meetings.index') }}" class="print-hidden inline-flex items-center gap-1 text-xs text-ink-500 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">
     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path fill-rule="evenodd" d="M12.7 5.3a1 1 0 010 1.4L9.4 10l3.3 3.3a1 1 0 01-1.4 1.4l-4-4a1 1 0 010-1.4l4-4a1 1 0 011.4 0z" clip-rule="evenodd" />
     </svg>
@@ -35,7 +35,7 @@
             {{ $meeting->name }}
         </h2>
         @if ($meeting->held_at)
-            <p class="mt-0.5 text-xs text-ink-400 dark:text-ink-200">
+            <p class="mt-0.5 text-xs text-ink-500 dark:text-ink-200">
                 {{ $meeting->scheduleLabel() }}@if ($meeting->location)・{{ $meeting->location }}@endif
             </p>
         @endif

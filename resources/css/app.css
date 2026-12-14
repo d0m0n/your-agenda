@@ -7,6 +7,24 @@
 }
 
 /*
+ * 入力欄のプレースホルダー。@tailwindcss/formsの既定(gray-500)はブランド色から
+ * 浮き、ダークモードでは入力欄背景(ink-900)に対してコントラストが足りないため、
+ * ブランドトークンで指定し直す(ライト: ink-400 約5:1、ダーク: ink-300 約6:1)。
+ */
+@layer base {
+    input::placeholder,
+    textarea::placeholder {
+        color: theme('colors.ink.400');
+        opacity: 1;
+    }
+
+    .dark input::placeholder,
+    .dark textarea::placeholder {
+        color: theme('colors.ink.300');
+    }
+}
+
+/*
  * ログイン画面ブランドパネルの「議題が読み上げられ、最後に
  * 『あなた次第』へ収束する」演出。reduced-motion環境では
  * 常に最終状態(opacity:1)で表示し、アニメーションを無効化する。

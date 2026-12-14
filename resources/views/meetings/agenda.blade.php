@@ -11,7 +11,7 @@
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-1">{{ __('議案ファイル') }}</h3>
-                <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">{{ __('この会議専用にアップロードされます。他の会議の次第からは選択できません。') }}</p>
+                <p class="text-xs text-ink-500 dark:text-ink-200 mb-4">{{ __('この会議専用にアップロードされます。他の会議の次第からは選択できません。') }}</p>
 
                 @if ($sites->isNotEmpty())
                     <ul class="space-y-2 mb-4">
@@ -20,8 +20,8 @@
                                 x-data="{ replacing: {{ old('site_id') == $site->id ? 'true' : 'false' }} }">
                                 <div class="flex items-center justify-between text-sm">
                                     <div>
-                                        <a href="{{ $site->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $site->title }}</a>
-                                        <p class="text-xs text-ink-400 dark:text-ink-200">
+                                        <a href="{{ $site->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $site->title }}</a>
+                                        <p class="text-xs text-ink-500 dark:text-ink-200">
                                             {{ __('アップロード') }}: {{ $site->created_at->jst()->format('Y-m-d H:i') }}
                                             @unless ($site->updated_at->equalTo($site->created_at))
                                                 ・{{ __('差し替え') }}: {{ $site->updated_at->jst()->format('Y-m-d H:i') }}
@@ -29,7 +29,7 @@
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-3 shrink-0">
-                                        <button type="button" @click="replacing = !replacing" class="text-xs text-ink-500 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
+                                        <button type="button" @click="replacing = !replacing" class="text-xs text-ink-600 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
                                         <x-confirm-delete-button
                                             :id="'delete-site-'.$site->id"
                                             :action="route('sites.destroy', $site)"
@@ -60,7 +60,7 @@
                                         <span x-show="uploading" x-cloak>{{ __('アップロード中…') }}</span>
                                     </x-secondary-button>
                                 </form>
-                                <p x-show="replacing" x-cloak class="mt-1 text-xs text-ink-400 dark:text-ink-200">
+                                <p x-show="replacing" x-cloak class="mt-1 text-xs text-ink-500 dark:text-ink-200">
                                     {{ __('タイトルはそのまま、ファイルの中身だけを差し替えます。次第からのリンクは変更されません。') }}
                                 </p>
                             </li>
@@ -117,13 +117,13 @@
                         </div>
                     </form>
                 </div>
-                <p class="mt-2 text-xs text-ink-400 dark:text-ink-200">{{ __('Zipの場合はgian.htmをZip直下、もしくは1階層下のフォルダに配置してください。PDF・画像はファイル名を問わずそのままアップロードできます。') }}</p>
+                <p class="mt-2 text-xs text-ink-500 dark:text-ink-200">{{ __('Zipの場合はgian.htmをZip直下、もしくは1階層下のフォルダに配置してください。PDF・画像はファイル名を問わずそのままアップロードできます。') }}</p>
             </div>
 
             @if ($pastMeetings->isNotEmpty())
                 <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
                     <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-1">{{ __('過去の次第からコピー') }}</h3>
-                    <p class="text-xs text-ink-400 dark:text-ink-200 mb-4">{{ __('選択した項目(子項目も含む)をこの会議の次第の末尾に追加します。議案ファイルのリンクはコピーされません。') }}</p>
+                    <p class="text-xs text-ink-500 dark:text-ink-200 mb-4">{{ __('選択した項目(子項目も含む)をこの会議の次第の末尾に追加します。議案ファイルのリンクはコピーされません。') }}</p>
 
                     <form method="GET" action="{{ route('meetings.agenda', $meeting) }}" class="flex flex-wrap items-end gap-3 mb-4">
                         <div class="flex-1 min-w-[12rem]">
@@ -142,7 +142,7 @@
 
                     @if ($copySourceMeeting)
                         @if ($copyCandidates->isEmpty())
-                            <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('この会議には次第がありません。') }}</p>
+                            <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('この会議には次第がありません。') }}</p>
                         @else
                             <form method="POST" action="{{ route('agenda-items.copy', $meeting) }}" class="space-y-3">
                                 @csrf
@@ -155,7 +155,7 @@
                                                     class="rounded border-ink-200 dark:border-ink-600 text-leather-500 focus:ring-leather-400">
                                                 <span class="text-ink-800 dark:text-paper-100">{{ $item->title }}</span>
                                                 @if ($item->children->isNotEmpty())
-                                                    <span class="text-xs text-ink-400 dark:text-ink-200">({{ __('子項目:') }} {{ $item->children->count() }})</span>
+                                                    <span class="text-xs text-ink-500 dark:text-ink-200">({{ __('子項目:') }} {{ $item->children->count() }})</span>
                                                 @endif
                                             </label>
                                         </li>
@@ -190,7 +190,7 @@
                             @endforeach
 
                             <button type="button" x-show="!showAddChild" @click="showAddChild = true"
-                                class="text-xs text-leather-500 dark:text-leather-300 hover:underline">
+                                class="text-xs text-leather-500 dark:text-leather-200 hover:underline">
                                 + {{ __('子項目を追加') }}
                             </button>
 
@@ -217,7 +217,7 @@
                             </form>
                         </div>
                     @empty
-                        <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
+                        <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
                     @endforelse
                 </div>
 

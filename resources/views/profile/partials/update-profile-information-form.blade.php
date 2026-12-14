@@ -4,7 +4,7 @@
             {{ __('プロフィール情報') }}
         </h2>
 
-        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">
+        <p class="mt-1 text-sm text-ink-600 dark:text-ink-200">
             {{ __('アカウントのプロフィール情報とメールアドレスを更新します。') }}
         </p>
     </header>
@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-ink-700 dark:text-paper-100">
                         {{ __('メールアドレスが未認証です。') }}
 
-                        <button form="send-verification" class="underline text-sm text-ink-500 dark:text-ink-200 hover:text-ink-800 dark:hover:text-paper-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-800">
+                        <button form="send-verification" class="underline text-sm text-ink-600 dark:text-ink-200 hover:text-ink-800 dark:hover:text-paper-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-800">
                             {{ __('確認メールを再送信する') }}
                         </button>
                     </p>
@@ -56,7 +56,7 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-ink-500 dark:text-ink-200"
+                    class="text-sm text-ink-600 dark:text-ink-200"
                 >{{ __('保存しました。') }}</p>
             @endif
         </div>

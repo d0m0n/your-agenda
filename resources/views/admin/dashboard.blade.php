@@ -13,12 +13,12 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('組織名') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('契約状況') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('契約日') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('ユーザー数') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('データ使用量') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('お問い合わせ') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('組織名') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('契約状況') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('契約日') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('ユーザー数') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('データ使用量') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('お問い合わせ') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
@@ -26,15 +26,15 @@
                             @forelse ($organizations as $organization)
                                 <tr>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $organization->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $organization->subscriptionStatusLabel() }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $organization->contracted_at?->format('Y-m-d') ?? '-' }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $organization->users_count }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $organization->subscriptionStatusLabel() }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $organization->contracted_at?->format('Y-m-d') ?? '-' }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $organization->users_count }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
                                         {{ \App\Services\StorageUsageService::formatBytes($usageByOrganization[$organization->id]) }}
                                     </td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
                                         @if ($organization->inquiries_count > 0)
-                                            <a href="{{ route('admin.inquiries.index', ['organization_id' => $organization->id]) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
+                                            <a href="{{ route('admin.inquiries.index', ['organization_id' => $organization->id]) }}" class="text-leather-500 dark:text-leather-200 hover:underline">
                                                 {{ $organization->inquiries_count }}{{ __('件') }}
                                             </a>
                                         @else
@@ -42,12 +42,12 @@
                                         @endif
                                     </td>
                                     <td class="px-6 py-3 whitespace-nowrap text-right text-sm">
-                                        <a href="{{ route('admin.organizations.show', $organization) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('詳細') }}</a>
+                                        <a href="{{ route('admin.organizations.show', $organization) }}" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('詳細') }}</a>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="7" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('組織が登録されていません。') }}</td>
+                                    <td colspan="7" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('組織が登録されていません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

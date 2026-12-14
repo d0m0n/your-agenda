@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-8">
         <h1 class="font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">{{ __('ログイン') }}</h1>
-        <p class="mt-1 text-sm text-ink-400 dark:text-ink-200">{{ __('アカウント情報を入力してください。') }}</p>
+        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">{{ __('アカウント情報を入力してください。') }}</p>
     </div>
 
     <!-- Session Status -->
@@ -33,11 +33,11 @@
         <div class="flex items-center justify-between">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded dark:bg-ink-900 border-ink-200 dark:border-ink-600 text-leather-500 shadow-sm focus:ring-leather-400 dark:focus:ring-leather-400 dark:focus:ring-offset-ink-900" name="remember">
-                <span class="ms-2 text-sm text-ink-500 dark:text-ink-200">{{ __('ログイン状態を保持する') }}</span>
+                <span class="ms-2 text-sm text-ink-600 dark:text-ink-200">{{ __('ログイン状態を保持する') }}</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a class="text-sm text-leather-500 dark:text-leather-200 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900" href="{{ route('password.request') }}">
+                <a class="text-sm text-leather-500 dark:text-leather-100 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900" href="{{ route('password.request') }}">
                     {{ __('パスワードをお忘れですか?') }}
                 </a>
             @endif
@@ -48,8 +48,8 @@
         </x-primary-button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-ink-400 dark:text-ink-200">
-        <a href="{{ route('register') }}" class="text-leather-500 dark:text-leather-200 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900">
+    <p class="mt-6 text-center text-sm text-ink-500 dark:text-ink-200">
+        <a href="{{ route('register') }}" class="text-leather-500 dark:text-leather-100 hover:underline rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-leather-400 dark:focus:ring-offset-ink-900">
             {{ __('新しくユーザーを作成してはじめる') }}
         </a>
     </p>

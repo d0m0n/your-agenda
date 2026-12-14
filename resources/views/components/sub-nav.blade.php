@@ -14,7 +14,7 @@
                     @if ($item['active']) aria-current="page" @endif
                     class="inline-block pb-3 border-b-2 transition-colors {{ $item['active']
                         ? 'border-leather-400 text-ink-800 dark:text-paper-100 font-medium'
-                        : 'border-transparent text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100 hover:border-ink-200 dark:hover:border-ink-600' }}">
+                        : 'border-transparent text-ink-500 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100 hover:border-ink-200 dark:hover:border-ink-600' }}">
                     {{ $item['label'] }}
                 </a>
             </li>

@@ -35,13 +35,13 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('name') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('会議名') }}{{ $sortIcon('name') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('held_at') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('開催日時') }}{{ $sortIcon('held_at') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('location') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('開催場所') }}{{ $sortIcon('location') }}</a>
                                 </th>
                                 <th class="px-6 py-3"></th>
@@ -51,16 +51,16 @@
                             @forelse ($meetings as $meeting)
                                 <tr x-data x-on:click="window.location = '{{ route('meetings.show', $meeting) }}'" class="cursor-pointer hover:bg-paper-200/40 dark:hover:bg-ink-700/50 transition-colors">
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $meeting->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $meeting->location }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->location }}</td>
                                     <td class="px-4 py-2 whitespace-nowrap text-right text-sm" x-on:click.stop>
                                         @can('manage')
                                             <div class="inline-flex items-center gap-1" x-data="rowMenu">
-                                                <a href="{{ route('meetings.agenda', $meeting) }}" class="inline-flex items-center px-3 py-1.5 rounded-md text-leather-500 dark:text-leather-300 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">{{ __('次第編集') }}</a>
+                                                <a href="{{ route('meetings.agenda', $meeting) }}" class="inline-flex items-center px-3 py-1.5 rounded-md text-leather-500 dark:text-leather-200 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">{{ __('次第編集') }}</a>
                                                 <button type="button" x-ref="trigger" x-on:click="toggle()"
                                                     aria-haspopup="menu" x-bind:aria-expanded="open"
                                                     aria-label="{{ __(':name のその他の操作', ['name' => $meeting->name]) }}"
-                                                    class="p-1.5 rounded-md text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">
+                                                    class="p-1.5 rounded-md text-ink-500 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">
                                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.5" /><circle cx="10" cy="10" r="1.5" /><circle cx="16" cy="10" r="1.5" /></svg>
                                                 </button>
 
@@ -93,7 +93,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('登録されている会議はありません。') }}</td>
+                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('登録されている会議はありません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

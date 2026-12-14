@@ -27,7 +27,7 @@
                     <x-brand-mark class="h-6 w-6 text-leather-400" />
                     <span class="font-serif font-semibold text-sm text-ink-800 dark:text-paper-100">あなた(の)次第</span>
                 </a>
-                <button type="button" onclick="window.print()" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">
+                <button type="button" onclick="window.print()" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                     {{ __('印刷') }}
                 </button>
             </div>
@@ -40,7 +40,7 @@
 
                     {{-- 表題部: 会議名・開催日時・開催場所 --}}
                     <div class="px-6 pt-8 pb-6 sm:px-10 border-b border-dashed border-paper-200 dark:border-ink-600">
-                        <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">
+                        <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">
                             {{ $meeting->organization->name }}
                         </p>
                         <h1 class="mt-1 font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">
@@ -48,11 +48,11 @@
                         </h1>
                         <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-2 text-sm">
                             <div class="flex items-baseline gap-2">
-                                <dt class="text-ink-400 dark:text-ink-200">{{ __('開催日時') }}</dt>
+                                <dt class="text-ink-500 dark:text-ink-200">{{ __('開催日時') }}</dt>
                                 <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->scheduleLabel() ?? '-' }}</dd>
                             </div>
                             <div class="flex items-baseline gap-2">
-                                <dt class="text-ink-400 dark:text-ink-200">{{ __('開催場所') }}</dt>
+                                <dt class="text-ink-500 dark:text-ink-200">{{ __('開催場所') }}</dt>
                                 <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->location ?? '-' }}</dd>
                             </div>
                         </dl>
@@ -65,15 +65,15 @@
                                 <li class="border-b border-paper-200 dark:border-ink-700 pb-4 last:border-b-0 last:pb-0">
                                     <div class="flex items-center justify-between gap-4">
                                         <p class="text-sm font-medium text-ink-800 dark:text-paper-100">
-                                            <span class="font-serif text-leather-500 dark:text-leather-300">{{ $index + 1 }}.</span>
+                                            <span class="font-serif text-leather-500 dark:text-leather-200">{{ $index + 1 }}.</span>
                                             @if ($item->publicLinkUrl())
-                                                <a href="{{ $item->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $item->title }}</a>
+                                                <a href="{{ $item->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}</a>
                                             @else
                                                 {{ $item->title }}
                                             @endif
                                         </p>
                                         @if ($item->assigneeLabel())
-                                            <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
+                                            <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
                                         @endif
                                     </div>
 
@@ -82,15 +82,15 @@
                                             @foreach ($item->children as $childIndex => $child)
                                                 <li class="flex items-center justify-between gap-4">
                                                     <p class="text-sm text-ink-700 dark:text-paper-200">
-                                                        <span class="font-serif text-leather-500 dark:text-leather-300">{{ sprintf('%02d', $childIndex + 1) }}.</span>
+                                                        <span class="font-serif text-leather-500 dark:text-leather-200">{{ sprintf('%02d', $childIndex + 1) }}.</span>
                                                         @if ($child->publicLinkUrl())
-                                                            <a href="{{ $child->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $child->title }}</a>
+                                                            <a href="{{ $child->publicLinkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}</a>
                                                         @else
                                                             {{ $child->title }}
                                                         @endif
                                                     </p>
                                                     @if ($child->assigneeLabel())
-                                                        <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
+                                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
                                                     @endif
                                                 </li>
                                             @endforeach
@@ -98,15 +98,15 @@
                                     @endif
                                 </li>
                             @empty
-                                <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
+                                <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
                             @endforelse
                         </ol>
                     </div>
                 </div>
 
-                <p class="print-hidden mt-6 text-center text-xs text-ink-400 dark:text-paper-100/40">
+                <p class="print-hidden mt-6 text-center text-xs text-ink-500 dark:text-paper-100/60">
                     この次第は
-                    <a href="{{ url('/lp') }}" class="text-leather-500 dark:text-leather-300 hover:underline">あなた(の)次第</a>
+                    <a href="{{ url('/lp') }}" class="text-leather-500 dark:text-leather-200 hover:underline">あなた(の)次第</a>
                     で作成・共有されています。
                 </p>
             </div>

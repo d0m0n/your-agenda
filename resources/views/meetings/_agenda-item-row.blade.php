@@ -14,13 +14,13 @@
         <div>
             <p class="text-sm font-medium text-ink-800 dark:text-paper-100">{{ $number }}. {{ $item->title }}</p>
             @if ($item->assigneeLabel() || $linkTitle)
-                <p class="text-xs text-ink-400 dark:text-ink-200">
+                <p class="text-xs text-ink-500 dark:text-ink-200">
                     @if ($item->assigneeLabel())
                         {{ __('担当者') }}: {{ $item->assigneeLabel() }}
                     @endif
                     @if ($linkTitle)
                         @if ($item->assigneeLabel())・@endif
-                        <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('議案') }}: {{ $linkTitle }}</a>
+                        <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('議案') }}: {{ $linkTitle }}</a>
                     @endif
                 </p>
             @endif
@@ -28,17 +28,17 @@
         <div class="flex items-center gap-2 shrink-0">
             <form method="POST" action="{{ route('agenda-items.move-up', [$meeting, $item]) }}">
                 @csrf
-                <button type="submit" @if($isFirst) disabled class="opacity-30" @endif class="text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">&uarr;</button>
+                <button type="submit" @disabled($isFirst) aria-label="{{ __('上へ移動') }}" class="text-ink-500 dark:text-ink-200 enabled:hover:text-ink-700 dark:enabled:hover:text-paper-100 disabled:opacity-30 disabled:cursor-default">&uarr;</button>
             </form>
             <form method="POST" action="{{ route('agenda-items.move-down', [$meeting, $item]) }}">
                 @csrf
-                <button type="submit" @if($isLast) disabled class="opacity-30" @endif class="text-ink-400 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-100">&darr;</button>
+                <button type="submit" @disabled($isLast) aria-label="{{ __('下へ移動') }}" class="text-ink-500 dark:text-ink-200 enabled:hover:text-ink-700 dark:enabled:hover:text-paper-100 disabled:opacity-30 disabled:cursor-default">&darr;</button>
             </form>
             @unless ($linkTitle)
                 <button type="button" @click="$dispatch('agenda-upload-for', { id: {{ $item->id }} })"
-                    class="text-sm text-leather-500 dark:text-leather-300 hover:underline">{{ __('議案を追加') }}</button>
+                    class="text-sm text-leather-500 dark:text-leather-200 hover:underline">{{ __('議案を追加') }}</button>
             @endunless
-            <button type="button" @click="editing = true" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</button>
+            <button type="button" @click="editing = true" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">{{ __('編集') }}</button>
             <x-confirm-delete-button
                 :id="'delete-agenda-item-'.$item->id"
                 :action="route('agenda-items.destroy', [$meeting, $item])"

@@ -7,12 +7,12 @@
             <div class="flex items-center gap-4">
                 <div x-data class="inline-flex rounded-md border border-paper-200 dark:border-ink-700 overflow-hidden text-sm">
                     <button type="button" @click="$store.membersView.set('table')"
-                        :class="$store.membersView.mode === 'table' ? 'bg-leather-500 text-white' : 'bg-paper-50 dark:bg-ink-800 text-ink-500 dark:text-ink-100'"
+                        :class="$store.membersView.mode === 'table' ? 'bg-leather-500 text-white' : 'bg-paper-50 dark:bg-ink-800 text-ink-600 dark:text-ink-100'"
                         class="px-3 py-1.5 transition-colors">
                         {{ __('表形式') }}
                     </button>
                     <button type="button" @click="$store.membersView.set('card')"
-                        :class="$store.membersView.mode === 'card' ? 'bg-leather-500 text-white' : 'bg-paper-50 dark:bg-ink-800 text-ink-500 dark:text-ink-100'"
+                        :class="$store.membersView.mode === 'card' ? 'bg-leather-500 text-white' : 'bg-paper-50 dark:bg-ink-800 text-ink-600 dark:text-ink-100'"
                         class="px-3 py-1.5 border-l border-paper-200 dark:border-ink-700 transition-colors">
                         {{ __('カード形式') }}
                     </button>
@@ -60,10 +60,10 @@
                 <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-6">
                     <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-3">{{ __('CSV一括登録') }}</h3>
                     <div class="flex flex-wrap items-center gap-4">
-                        <a href="{{ route('members.csv-template') }}" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">
+                        <a href="{{ route('members.csv-template') }}" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                             {{ __('CSVテンプレートをダウンロード') }}
                         </a>
-                        <a href="{{ route('members.export') }}" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">
+                        <a href="{{ route('members.export') }}" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                             {{ __('登録メンバーをCSVでダウンロード') }}
                         </a>
                         <form method="POST" action="{{ route('members.import') }}" enctype="multipart/form-data" class="flex items-center gap-2">
@@ -81,25 +81,25 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider"></th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider"></th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('serial_number') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('通し番号') }}{{ $sortIcon('serial_number') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('name') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('氏名') }}{{ $sortIcon('name') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('position') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('役職') }}{{ $sortIcon('position') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('所属部署') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('所属部署') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('name_kana') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('よみがな') }}{{ $sortIcon('name_kana') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('性別') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('性別') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('company') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('所属企業') }}{{ $sortIcon('company') }}</a>
                                 </th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('birth_date') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('生年月日') }}{{ $sortIcon('birth_date') }}</a>
                                 </th>
                                 <th class="px-6 py-3"></th>
@@ -115,17 +115,17 @@
                                             <div class="h-10 w-10 rounded-full bg-ink-100 dark:bg-ink-700"></div>
                                         @endif
                                     </td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->serial_number }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->serial_number }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $member->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->position?->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->department?->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->name_kana }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $genderLabels[$member->gender] ?? '' }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->company }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $member->birth_date?->format('Y-m-d') }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->position?->name }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->department?->name }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->name_kana }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $genderLabels[$member->gender] ?? '' }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->company }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $member->birth_date?->format('Y-m-d') }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-right text-sm space-x-3" x-on:click.stop>
                                         @can('manage')
-                                            <a href="{{ route('members.edit', $member) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</a>
+                                            <a href="{{ route('members.edit', $member) }}" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('編集') }}</a>
                                             <x-confirm-delete-button
                                                 :id="'delete-member-'.$member->id"
                                                 :action="route('members.destroy', $member)"
@@ -137,7 +137,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="10" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('登録されているメンバーはいません。') }}</td>
+                                    <td colspan="10" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('登録されているメンバーはいません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -158,14 +158,14 @@
                                 </div>
                             @endif
                             <div class="min-w-0">
-                                <p class="font-serif text-base font-semibold text-ink-800 dark:text-paper-100 truncate group-hover:text-leather-500 dark:group-hover:text-leather-300">
+                                <p class="font-serif text-base font-semibold text-ink-800 dark:text-paper-100 truncate group-hover:text-leather-500 dark:group-hover:text-leather-200">
                                     {{ $member->name }}
                                 </p>
                                 @if ($member->position || $member->department)
-                                    <p class="text-xs text-ink-400 dark:text-ink-200 truncate">
+                                    <p class="text-xs text-ink-500 dark:text-ink-200 truncate">
                                         {{ $member->position?->name }}
                                         @if ($member->position && $member->department)
-                                            <span class="text-ink-300 dark:text-ink-400">/</span>
+                                            <span class="text-ink-400 dark:text-ink-300">/</span>
                                         @endif
                                         {{ $member->department?->name }}
                                     </p>
@@ -173,13 +173,13 @@
                             </div>
                         </div>
                         @if ($member->company)
-                            <p class="mt-3 pt-3 border-t border-dashed border-paper-200 dark:border-ink-700 text-xs text-ink-400 dark:text-ink-200 truncate">
+                            <p class="mt-3 pt-3 border-t border-dashed border-paper-200 dark:border-ink-700 text-xs text-ink-500 dark:text-ink-200 truncate">
                                 {{ $member->company }}
                             </p>
                         @endif
                     </a>
                 @empty
-                    <p class="col-span-full text-sm text-ink-400 dark:text-ink-200">{{ __('登録されているメンバーはいません。') }}</p>
+                    <p class="col-span-full text-sm text-ink-500 dark:text-ink-200">{{ __('登録されているメンバーはいません。') }}</p>
                 @endforelse
             </div>
 

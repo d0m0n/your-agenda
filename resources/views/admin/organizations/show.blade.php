@@ -4,7 +4,7 @@
             <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
                 {{ $organization->name }}
             </h2>
-            <a href="{{ route('admin.dashboard') }}" class="text-sm text-leather-500 dark:text-leather-300 hover:underline">
+            <a href="{{ route('admin.dashboard') }}" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                 {{ __('組織一覧に戻る') }}
             </a>
         </div>
@@ -17,19 +17,19 @@
                 <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-4">{{ __('契約状況') }}</h3>
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div>
-                        <dt class="text-ink-400 dark:text-ink-200">{{ __('契約ステータス') }}</dt>
+                        <dt class="text-ink-500 dark:text-ink-200">{{ __('契約ステータス') }}</dt>
                         <dd class="text-ink-800 dark:text-paper-100">{{ $organization->subscriptionStatusLabel() }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-400 dark:text-ink-200">{{ __('契約日') }}</dt>
+                        <dt class="text-ink-500 dark:text-ink-200">{{ __('契約日') }}</dt>
                         <dd class="text-ink-800 dark:text-paper-100">{{ $organization->contracted_at?->format('Y-m-d') ?? '-' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-400 dark:text-ink-200">{{ __('トライアル終了日') }}</dt>
+                        <dt class="text-ink-500 dark:text-ink-200">{{ __('トライアル終了日') }}</dt>
                         <dd class="text-ink-800 dark:text-paper-100">{{ $organization->trial_ends_at?->jst()->format('Y-m-d H:i') ?? '-' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-400 dark:text-ink-200">Stripe Customer ID</dt>
+                        <dt class="text-ink-500 dark:text-ink-200">Stripe Customer ID</dt>
                         <dd class="text-ink-800 dark:text-paper-100 font-mono text-xs">{{ $organization->stripe_id ?? '-' }}</dd>
                     </div>
                 </dl>
@@ -37,7 +37,7 @@
                 <div class="mt-6 pt-4 border-t border-paper-200 dark:border-ink-700 flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-ink-600 dark:text-ink-100">{{ __('プラン') }}</p>
-                        <p class="text-xs text-ink-400 dark:text-ink-200">
+                        <p class="text-xs text-ink-500 dark:text-ink-200">
                             {{ __('通常は組織の基本設定画面からセルフサービスで切り替わり、Stripeの契約価格も自動的に変わります。ここでの変更はStripe側の契約価格には反映されません(サポート対応等でこの画面上のプラン表示だけを上書きしたい場合に使用)。') }}
                         </p>
                     </div>
@@ -56,7 +56,7 @@
                 <div class="mt-6 pt-4 border-t border-paper-200 dark:border-ink-700 flex items-center justify-between">
                     <div>
                         <p class="text-sm font-medium text-ink-600 dark:text-ink-100">{{ __('無償提供モード') }}</p>
-                        <p class="text-xs text-ink-400 dark:text-ink-200">
+                        <p class="text-xs text-ink-500 dark:text-ink-200">
                             {{ __('有効にすると、この組織は課金なしで全機能(プラン限定機能を含む)を利用できます。') }}
                         </p>
                     </div>
@@ -85,7 +85,7 @@
                     </x-confirm-delete-button>
                 </div>
                 <p class="text-sm text-ink-800 dark:text-paper-100">{{ \App\Services\StorageUsageService::formatBytes($usedBytes) }}</p>
-                <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">{{ __('資料置き場・議案ファイル・各種画像の合計です。') }}</p>
+                <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">{{ __('資料置き場・議案ファイル・各種画像の合計です。') }}</p>
             </div>
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg">
@@ -96,10 +96,10 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('氏名') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('メールアドレス') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('種別') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('割り当て容量(GB)') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('氏名') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('メールアドレス') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('種別') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('割り当て容量(GB)') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
@@ -107,8 +107,8 @@
                             @forelse ($users as $orgUser)
                                 <tr>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $orgUser->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $orgUser->email }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $orgUser->email }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
                                         {{ $orgUser->isGeneral() ? __('一般ユーザー') : __('オブザーブユーザー') }}
                                     </td>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm">
@@ -122,7 +122,7 @@
                                                 <x-secondary-button type="submit">{{ __('変更') }}</x-secondary-button>
                                             </form>
                                         @else
-                                            <span class="text-ink-300 dark:text-ink-300">-</span>
+                                            <span class="text-ink-400 dark:text-ink-300">-</span>
                                         @endif
                                     </td>
                                     <td class="px-6 py-3 whitespace-nowrap text-right text-sm">
@@ -137,7 +137,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('ユーザーがいません。') }}</td>
+                                    <td colspan="5" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('ユーザーがいません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

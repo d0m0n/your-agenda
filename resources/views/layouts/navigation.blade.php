@@ -47,7 +47,7 @@
                 @include('layouts._trial-status-badge')
                 @include('layouts._storage-usage-badge')
                 <a href="{{ route('help.index') }}"
-                    class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-400 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
+                    class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-500 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
                     title="{{ __('利用ガイド') }}">
                     <span class="sr-only">{{ __('利用ガイド') }}</span>
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,7 +57,7 @@
                     </svg>
                 </a>
                 <button type="button" x-data x-on:click="$dispatch('open-modal', 'inquiry-form')"
-                    class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-400 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
+                    class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-500 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
                     title="{{ __('お問い合わせ') }}">
                     <span class="sr-only">{{ __('お問い合わせ') }}</span>
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -67,7 +67,7 @@
                 <x-theme-toggle />
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-ink-400 dark:text-paper-100/70 bg-white dark:bg-ink-900 hover:text-ink-600 dark:hover:text-paper-100 focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-ink-500 dark:text-paper-100/70 bg-white dark:bg-ink-900 hover:text-ink-600 dark:hover:text-paper-100 focus:outline-none transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -99,7 +99,7 @@
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-ink-300 dark:text-paper-100/50 hover:text-ink-400 dark:hover:text-paper-100/80 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none focus:bg-ink-50 dark:focus:bg-ink-800 focus:text-ink-400 dark:focus:text-paper-100/80 transition duration-150 ease-in-out">
+                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-ink-400 dark:text-paper-100/70 hover:text-ink-500 dark:hover:text-paper-100/80 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none focus:bg-ink-50 dark:focus:bg-ink-800 focus:text-ink-500 dark:focus:text-paper-100/80 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -140,11 +140,11 @@
             <div class="px-4 flex items-center justify-between">
                 <div>
                     <div class="font-medium text-base text-ink-700 dark:text-paper-100">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-ink-400 dark:text-paper-100/50">{{ Auth::user()->email }}</div>
+                    <div class="font-medium text-sm text-ink-500 dark:text-paper-100/70">{{ Auth::user()->email }}</div>
                 </div>
                 <div class="flex items-center gap-1">
                     <a href="{{ route('help.index') }}"
-                        class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-400 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
+                        class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-500 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
                         title="{{ __('利用ガイド') }}">
                         <span class="sr-only">{{ __('利用ガイド') }}</span>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -154,7 +154,7 @@
                         </svg>
                     </a>
                     <button type="button" x-data x-on:click="$dispatch('open-modal', 'inquiry-form')"
-                        class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-400 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
+                        class="inline-flex items-center justify-center h-9 w-9 rounded-full text-ink-500 dark:text-paper-100/70 hover:text-ink-600 dark:hover:text-paper-100 hover:bg-ink-50 dark:hover:bg-ink-800 focus:outline-none transition"
                         title="{{ __('お問い合わせ') }}">
                         <span class="sr-only">{{ __('お問い合わせ') }}</span>
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -183,7 +183,7 @@
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
 
-                    <button type="submit" class="block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-ink-500 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-700 hover:border-ink-200 dark:hover:border-ink-600 focus:outline-none focus:text-ink-700 dark:focus:text-paper-200 focus:bg-paper-100 dark:focus:bg-ink-700 focus:border-ink-200 dark:focus:border-ink-600 transition duration-150 ease-in-out">
+                    <button type="submit" class="block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-ink-600 dark:text-ink-200 hover:text-ink-700 dark:hover:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-700 hover:border-ink-200 dark:hover:border-ink-600 focus:outline-none focus:text-ink-700 dark:focus:text-paper-200 focus:bg-paper-100 dark:focus:bg-ink-700 focus:border-ink-200 dark:focus:border-ink-600 transition duration-150 ease-in-out">
                         {{ __('ログアウト') }}
                     </button>
                 </form>

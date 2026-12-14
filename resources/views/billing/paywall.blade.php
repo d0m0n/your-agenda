@@ -36,9 +36,9 @@
 
                 <p class="mt-6 font-serif text-3xl font-bold text-ink-800 dark:text-paper-100">
                     &yen;{{ number_format($organization->plan->priceYen()) }}
-                    <span class="text-base font-normal text-ink-500 dark:text-paper-100/60">/ {{ __('月(税込)') }}</span>
+                    <span class="text-base font-normal text-ink-600 dark:text-paper-100/60">/ {{ __('月(税込)') }}</span>
                 </p>
-                <p class="mt-1 text-xs text-ink-400 dark:text-paper-100/60">
+                <p class="mt-1 text-xs text-ink-500 dark:text-paper-100/60">
                     {{ __(':planプランでのお申し込みになります。', ['plan' => $organization->plan->label()]) }}
                 </p>
 
@@ -49,7 +49,7 @@
                             {{ __('お支払い情報を登録して利用を再開する') }}
                         </x-primary-button>
                     </form>
-                    <p class="mt-4 text-xs text-ink-400 dark:text-paper-100/40">
+                    <p class="mt-4 text-xs text-ink-500 dark:text-paper-100/60">
                         {{ __('クレジットカード情報は決済代行会社(Stripe)のページで入力し、当サービスのサーバーには保存されません。') }}
                     </p>
                 @else
@@ -60,7 +60,7 @@
 
                 @can('manage')
                     <p class="mt-6 text-xs">
-                        <a href="{{ route('settings.export') }}" class="text-leather-500 dark:text-leather-300 hover:underline">
+                        <a href="{{ route('settings.export') }}" class="text-leather-500 dark:text-leather-200 hover:underline">
                             {{ __('これまでの次第データを一括ダウンロードする') }}
                         </a>
                     </p>

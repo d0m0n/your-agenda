@@ -113,7 +113,7 @@
         </p>
         <nav class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
             @foreach ($sections as $section)
-                <a href="#{{ $section['id'] }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $section['title'] }}</a>
+                <a href="#{{ $section['id'] }}" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $section['title'] }}</a>
             @endforeach
         </nav>
     </div>

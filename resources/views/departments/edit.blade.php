@@ -15,7 +15,7 @@
                     @include('departments._form', ['department' => $department])
 
                     <div class="flex items-center justify-end gap-4">
-                        <a href="{{ route('departments.index') }}" class="text-sm text-ink-500 dark:text-ink-200 hover:underline">{{ __('キャンセル') }}</a>
+                        <a href="{{ route('departments.index') }}" class="text-sm text-ink-600 dark:text-ink-200 hover:underline">{{ __('キャンセル') }}</a>
                         <x-primary-button>{{ __('更新') }}</x-primary-button>
                     </div>
                 </form>

@@ -74,14 +74,14 @@
                 </a>
 
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-600 dark:text-paper-100/70">
-                    <a href="#features" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">機能</a>
-                    <a href="#pricing" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">料金</a>
-                    <a href="#faq" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">よくある質問</a>
+                    <a href="#features" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">機能</a>
+                    <a href="#pricing" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">料金</a>
+                    <a href="#faq" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">よくある質問</a>
                 </nav>
 
                 <div class="flex items-center gap-3">
                     <x-theme-toggle />
-                    <a href="{{ route('login') }}" class="hidden sm:inline-block text-sm font-medium text-ink-600 dark:text-paper-100/70 hover:text-leather-500 dark:hover:text-leather-300 transition-colors">
+                    <a href="{{ route('login') }}" class="hidden sm:inline-block text-sm font-medium text-ink-600 dark:text-paper-100/70 hover:text-leather-500 dark:hover:text-leather-200 transition-colors">
                         ログイン
                     </a>
                     <a href="{{ route('register') }}" class="inline-flex items-center px-4 py-2 rounded-md bg-leather-500 hover:bg-leather-600 text-white text-sm font-semibold shadow-sm transition-colors">
@@ -96,6 +96,8 @@
             <div class="absolute inset-0">
                 <img src="{{ asset('images/lp/hero.jpg') }}" alt="" class="h-full w-full object-cover" loading="eager" fetchpriority="high">
                 <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/55 to-ink-900/20"></div>
+                {{-- 文字を載せる左側を写真より一段暗くし、小さな文字も読めるようにする --}}
+                <div class="absolute inset-0 bg-gradient-to-r from-ink-900/85 via-ink-900/50 to-transparent"></div>
             </div>
 
             <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -107,7 +109,7 @@
                         議題を決めるのも、<br>進めるのも――<br>
                         <span class="text-leather-200">あなた次第</span>です。
                     </h1>
-                    <p class="mt-6 text-base leading-relaxed text-paper-100/85 max-w-lg">
+                    <p class="mt-6 text-base leading-relaxed text-paper-100 max-w-lg">
                         会議の日程、次第(進行表)、メンバーの連絡先、資料が、
                         Excelやメール、LINEに散らばっていませんか。
                         「あなた(の)次第」なら、ぜんぶひとつの場所にまとまります。
@@ -120,7 +122,7 @@
                             機能を見る
                         </a>
                     </div>
-                    <p class="mt-4 text-xs text-paper-100/60">
+                    <p class="mt-4 text-xs text-paper-100/80">
                         クレジットカード登録は不要です。まずは組織名・お名前・メールアドレスだけでお試しいただけます。
                     </p>
                 </div>
@@ -130,7 +132,7 @@
         {{-- 課題提起 --}}
         <section class="bg-paper-50 dark:bg-ink-900/40 border-y border-paper-200 dark:border-ink-700">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase text-center">
+                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase text-center">
                     こんなお悩みありませんか
                 </p>
                 <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-center text-ink-800 dark:text-paper-100">
@@ -145,7 +147,7 @@
                         ['title' => '誕生日や連絡先が分からない', 'body' => 'メンバーの情報が個人のスマホや紙の名簿にしかなく、共有されていない。', 'icon' => 'members'],
                     ] as $pain)
                         <div class="bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 rounded-lg p-6">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-leather-50 dark:bg-leather-700/20 text-leather-500 dark:text-leather-300">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-leather-50 dark:bg-leather-700/20 text-leather-500 dark:text-leather-200">
                                 @if ($pain['icon'] === 'scatter')
                                     <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <circle cx="6" cy="7" r="1.6" /><circle cx="17" cy="6" r="1.6" /><circle cx="12" cy="13" r="1.6" /><circle cx="18" cy="17" r="1.6" /><circle cx="6" cy="17" r="1.6" />
@@ -175,7 +177,7 @@
         {{-- 機能紹介 --}}
         <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 space-y-24 lg:space-y-32">
             <div class="text-center max-w-2xl mx-auto">
-                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">Features</p>
+                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">Features</p>
                 <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-ink-800 dark:text-paper-100">
                     「あなた(の)次第」でできること
                 </h2>
@@ -187,7 +189,7 @@
                     <x-screenshot-placeholder label="次第(会議)画面のスクリーンショット" url="your-agenda/meetings/1" src="{{ asset('images/lp/agenda-screenshot.png') }}" />
                 </div>
                 <div class="order-1 lg:order-2">
-                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">次第管理</p>
+                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">次第管理</p>
                     <h3 class="mt-2 font-serif text-2xl font-bold text-ink-800 dark:text-paper-100">紙の次第そのままの、迷わない画面</h3>
                     <p class="mt-4 text-sm leading-relaxed text-ink-600 dark:text-paper-100/70">
                         会議名・開催日時・開催場所・Wi-Fi情報・議題・担当者を1枚にまとめて表示。
@@ -195,9 +197,9 @@
                         印刷してそのまま配布することもできます。
                     </p>
                     <ul class="mt-4 space-y-2 text-sm text-ink-600 dark:text-paper-100/70">
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>過去の次第を選んでそのままコピーできる</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>議題の下に、さらに細かい項目も追加できる</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>印刷用レイアウトをボタンひとつで表示</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>過去の次第を選んでそのままコピーできる</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>議題の下に、さらに細かい項目も追加できる</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>印刷用レイアウトをボタンひとつで表示</li>
                     </ul>
                 </div>
             </div>
@@ -205,16 +207,16 @@
             {{-- 機能2: ダッシュボード --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">ダッシュボード</p>
+                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">ダッシュボード</p>
                     <h3 class="mt-2 font-serif text-2xl font-bold text-ink-800 dark:text-paper-100">開いた瞬間に、今日やることが分かる</h3>
                     <p class="mt-4 text-sm leading-relaxed text-ink-600 dark:text-paper-100/70">
                         今後の会議予定・Googleカレンダー・今月の誕生日・資料置き場を1画面に。
                         本日が誕生日のメンバーはひと目で分かるようにハイライト表示されます。
                     </p>
                     <ul class="mt-4 space-y-2 text-sm text-ink-600 dark:text-paper-100/70">
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>表示する内容は組織ごとに自由に選べる</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>お使いのGoogleカレンダーをそのまま埋め込み表示</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>今後も便利な新機能を追加予定</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>表示する内容は組織ごとに自由に選べる</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>お使いのGoogleカレンダーをそのまま埋め込み表示</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>今後も便利な新機能を追加予定</li>
                     </ul>
                 </div>
                 <div>
@@ -228,16 +230,16 @@
                     <x-screenshot-placeholder label="メンバー一覧画面のスクリーンショット" url="your-agenda/members" src="{{ asset('images/lp/members-screenshot.png') }}" />
                 </div>
                 <div class="order-1 lg:order-2">
-                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">メンバー管理</p>
+                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">メンバー管理</p>
                     <h3 class="mt-2 font-serif text-2xl font-bold text-ink-800 dark:text-paper-100">名刺のように、ひと目で分かるプロフィール</h3>
                     <p class="mt-4 text-sm leading-relaxed text-ink-600 dark:text-paper-100/70">
                         役職・所属企業・連絡先・SNSまで、メンバーごとに1枚のカードにまとまります。
                         表計算ソフトの名簿からもまとめて登録できるので、既存のデータからすぐに移行できます。
                     </p>
                     <ul class="mt-4 space-y-2 text-sm text-ink-600 dark:text-paper-100/70">
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>一覧は表形式・カード形式を切り替え可能</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>役職を登録しておけば、みんなの肩書きもすぐ分かる</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>誕生日を自動抽出してダッシュボードに表示</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>一覧は表形式・カード形式を切り替え可能</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>役職を登録しておけば、みんなの肩書きもすぐ分かる</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>誕生日を自動抽出してダッシュボードに表示</li>
                     </ul>
                 </div>
             </div>
@@ -245,16 +247,16 @@
             {{-- 機能4: 外部共有リンク・資料共有 --}}
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">外部共有</p>
+                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">外部共有</p>
                     <h3 class="mt-2 font-serif text-2xl font-bold text-ink-800 dark:text-paper-100">リンクひとつで、外部の人にも次第を共有</h3>
                     <p class="mt-4 text-sm leading-relaxed text-ink-600 dark:text-paper-100/70">
                         次第ごとに、ログイン不要で閲覧できる公開リンクを発行できます。
                         取引先や外部のゲストにも、URLを送るだけで次第を確認してもらえます。
                     </p>
                     <ul class="mt-4 space-y-2 text-sm text-ink-600 dark:text-paper-100/70">
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>公開リンクはいつでも再発行・無効化できる</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>Wi-Fi情報やメモなど、内部向けの情報は公開リンクに表示されない</li>
-                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">・</span>組織内で共有できる「資料置き場」も完備、次第は会議ごとに個別ダウンロードも可能</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>公開リンクはいつでも再発行・無効化できる</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>Wi-Fi情報やメモなど、内部向けの情報は公開リンクに表示されない</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>組織内で共有できる「資料置き場」も完備、次第は会議ごとに個別ダウンロードも可能</li>
                     </ul>
                 </div>
                 <div>
@@ -266,7 +268,7 @@
         {{-- 選ばれる理由 --}}
         <section class="bg-paper-50 dark:bg-ink-900/40 border-y border-paper-200 dark:border-ink-700">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase text-center">Why Your agenda</p>
+                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase text-center">Why Your agenda</p>
                 <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-center text-ink-800 dark:text-paper-100">
                     選ばれる理由
                 </h2>
@@ -290,7 +292,7 @@
 
         {{-- 料金 --}}
         <section id="pricing" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
-            <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">Pricing</p>
+            <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">Pricing</p>
             <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-ink-800 dark:text-paper-100">
                 毎月、タバコ1箱分。
             </h2>
@@ -299,18 +301,18 @@
             </p>
 
             <div class="mt-10 bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 rounded-xl shadow-md p-8 sm:p-10">
-                <p class="text-xs text-ink-400 dark:text-paper-100/40">1組織あたり</p>
+                <p class="text-xs text-ink-500 dark:text-paper-100/60">1組織あたり</p>
                 <p class="mt-2 font-serif text-4xl font-bold text-ink-800 dark:text-paper-100">
-                    &yen; <span class="text-leather-500 dark:text-leather-300">{{ number_format(config('billing.monthly_price_yen')) }}</span> <span class="text-base font-normal text-ink-400 dark:text-paper-100/60">/ 月(税込)</span>
+                    &yen; <span class="text-leather-500 dark:text-leather-200">{{ number_format(config('billing.monthly_price_yen')) }}</span> <span class="text-base font-normal text-ink-500 dark:text-paper-100/60">/ 月(税込)</span>
                 </p>
-                <p class="mt-2 text-xs text-leather-500 dark:text-leather-300 font-medium">
+                <p class="mt-2 text-xs text-leather-500 dark:text-leather-200 font-medium">
                     まずは14日間、無料でお試しいただけます(クレジットカード登録不要)
                 </p>
                 <ul class="mt-6 text-sm text-ink-600 dark:text-paper-100/70 space-y-2 text-left max-w-sm mx-auto">
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">✓</span>メンバー・会議・次第の管理を無制限に利用</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">✓</span>2GBの保存容量</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">✓</span>見るだけのメンバーも追加できる</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-300 mt-0.5">✓</span>解約時のデータ一括ダウンロードに対応</li>
+                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>メンバー・会議・次第の管理を無制限に利用</li>
+                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>2GBの保存容量</li>
+                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>見るだけのメンバーも追加できる</li>
+                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>解約時のデータ一括ダウンロードに対応</li>
                 </ul>
                 <a href="{{ route('register') }}" class="mt-8 inline-flex items-center px-6 py-3 rounded-md bg-leather-500 hover:bg-leather-600 text-white font-semibold shadow-md transition-colors">
                     無料ではじめる
@@ -321,7 +323,7 @@
         {{-- 導入の流れ --}}
         <section class="bg-paper-50 dark:bg-ink-900/40 border-y border-paper-200 dark:border-ink-700">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase text-center">Getting Started</p>
+                <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase text-center">Getting Started</p>
                 <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-center text-ink-800 dark:text-paper-100">
                     導入の流れ
                 </h2>
@@ -334,7 +336,7 @@
                         ['title' => '会議・次第を作成', 'body' => 'URLひとつで議案をメンバーに共有。'],
                     ] as $index => $step)
                         <li>
-                            <span class="font-serif text-2xl text-leather-500 dark:text-leather-300">{{ sprintf('%02d', $index + 1) }}</span>
+                            <span class="font-serif text-2xl text-leather-500 dark:text-leather-200">{{ sprintf('%02d', $index + 1) }}</span>
                             <h3 class="mt-2 font-semibold text-sm text-ink-800 dark:text-paper-100">{{ $step['title'] }}</h3>
                             <p class="mt-1 text-sm text-ink-600 dark:text-paper-100/60 leading-relaxed">{{ $step['body'] }}</p>
                         </li>
@@ -345,7 +347,7 @@
 
         {{-- FAQ --}}
         <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-            <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase text-center">FAQ</p>
+            <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase text-center">FAQ</p>
             <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-center text-ink-800 dark:text-paper-100">
                 よくある質問
             </h2>
@@ -361,7 +363,7 @@
                     <details class="group bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 rounded-lg px-5 py-4">
                         <summary class="flex items-center justify-between cursor-pointer list-none font-medium text-sm text-ink-800 dark:text-paper-100">
                             {{ $item['q'] }}
-                            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-leather-500 dark:text-leather-300 transition-transform group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-leather-500 dark:text-leather-200 transition-transform group-open:rotate-45" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                                 <path d="M12 5v14M5 12h14" />
                             </svg>
                         </summary>
@@ -390,12 +392,12 @@
         {{-- フッター --}}
         <footer class="bg-paper-100 dark:bg-night">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col items-center gap-3">
-                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-ink-400 dark:text-paper-100/60">
-                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">特定商取引法に基づく表記</a>
-                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">利用規約</a>
-                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">プライバシーポリシー</a>
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-ink-500 dark:text-paper-100/60">
+                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">特定商取引法に基づく表記</a>
+                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">利用規約</a>
+                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">プライバシーポリシー</a>
                 </nav>
-                <p class="text-xs text-ink-400 dark:text-paper-100/40">&copy; {{ date('Y') }} あなた(の)次第</p>
+                <p class="text-xs text-ink-500 dark:text-paper-100/60">&copy; {{ date('Y') }} あなた(の)次第</p>
             </div>
         </footer>
     </body>

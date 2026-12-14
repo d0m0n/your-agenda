@@ -7,10 +7,10 @@
                 {{ __('議事録') }}: {{ $meeting->name }}
             </h2>
             <div class="print-hidden flex items-center gap-4 text-sm">
-                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-300 hover:underline">
+                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-200 hover:underline">
                     {{ __('印刷 / PDF保存') }}
                 </button>
-                <a href="{{ route('meetings.minutes.edit', $meeting) }}" class="text-ink-400 dark:text-ink-200 hover:underline">
+                <a href="{{ route('meetings.minutes.edit', $meeting) }}" class="text-ink-500 dark:text-ink-200 hover:underline">
                     {{ __('編集に戻る') }}
                 </a>
             </div>
@@ -22,7 +22,7 @@
             <div class="print-sheet bg-paper-50 dark:bg-ink-800 shadow-md sm:rounded-lg overflow-hidden border border-paper-200 dark:border-ink-700 print:rounded-none px-8 py-10 sm:px-12">
                 <h1 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ $meeting->name }} 議事録</h1>
                 @if ($meeting->minutes_generated_at)
-                    <p class="mt-1 text-xs text-ink-500 dark:text-paper-100/60">
+                    <p class="mt-1 text-xs text-ink-600 dark:text-paper-100/60">
                         {{ __('生成日時') }}: {{ $meeting->minutes_generated_at->jst()->format('Y-m-d H:i') }}
                     </p>
                 @endif

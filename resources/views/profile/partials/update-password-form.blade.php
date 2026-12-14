@@ -4,7 +4,7 @@
             {{ __('パスワードの変更') }}
         </h2>
 
-        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">
+        <p class="mt-1 text-sm text-ink-600 dark:text-ink-200">
             {{ __('第三者に推測されにくい、長く複雑なパスワードを設定してください。') }}
         </p>
     </header>
@@ -40,7 +40,7 @@
                     x-show="show"
                     x-transition
                     x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-ink-500 dark:text-ink-200"
+                    class="text-sm text-ink-600 dark:text-ink-200"
                 >{{ __('保存しました。') }}</p>
             @endif
         </div>

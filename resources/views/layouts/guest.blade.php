@@ -66,10 +66,10 @@
                     {{ $slot }}
                 </div>
 
-                <nav class="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-ink-400 dark:text-paper-100/50">
-                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">特定商取引法に基づく表記</a>
-                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">利用規約</a>
-                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-300 transition-colors">プライバシーポリシー</a>
+                <nav class="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-ink-500 dark:text-paper-100/70">
+                    <a href="{{ route('legal.tokushoho') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">特定商取引法に基づく表記</a>
+                    <a href="{{ route('legal.terms') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">利用規約</a>
+                    <a href="{{ route('legal.privacy') }}" class="hover:text-leather-500 dark:hover:text-leather-200 transition-colors">プライバシーポリシー</a>
                 </nav>
             </div>
         </div>

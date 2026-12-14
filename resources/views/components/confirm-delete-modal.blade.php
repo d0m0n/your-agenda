@@ -19,7 +19,7 @@
         @method($method)
 
         <h2 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ $title }}</h2>
-        <p class="mt-2 text-sm text-ink-500 dark:text-ink-200">{{ $message }}</p>
+        <p class="mt-2 text-sm text-ink-600 dark:text-ink-200">{{ $message }}</p>
 
         <div class="mt-6 flex justify-end gap-3">
             <x-secondary-button type="button" x-on:click="$dispatch('close')">

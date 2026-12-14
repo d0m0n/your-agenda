@@ -25,16 +25,16 @@
         <input type="file" x-ref="input" name="{{ $name }}" @if ($id) id="{{ $id }}" @endif
             @if ($accept) accept="{{ $accept }}" @endif @required($required)
             @change="changed()" class="sr-only" />
-        <svg class="h-6 w-6 text-ink-400 dark:text-ink-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="h-6 w-6 text-ink-500 dark:text-ink-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 16V4m0 0l-4 4m4-4l4 4" />
             <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
         </svg>
         <span x-show="!fileName" class="text-sm text-ink-600 dark:text-ink-200">
-            {{ __('ここにファイルをドロップ') }}<span class="text-ink-400 dark:text-ink-200"> {{ __('または') }} </span><span class="text-leather-500 dark:text-leather-300 underline">{{ __('クリックして選択') }}</span>
+            {{ __('ここにファイルをドロップ') }}<span class="text-ink-500 dark:text-ink-200"> {{ __('または') }} </span><span class="text-leather-500 dark:text-leather-200 underline">{{ __('クリックして選択') }}</span>
         </span>
         <span x-show="fileName" x-cloak class="text-sm font-medium text-ink-800 dark:text-paper-100 break-all" x-text="fileName"></span>
         @if ($hint)
-            <span class="text-xs text-ink-400 dark:text-ink-200">{{ $hint }}</span>
+            <span class="text-xs text-ink-500 dark:text-ink-200">{{ $hint }}</span>
         @endif
     </label>
 </div>

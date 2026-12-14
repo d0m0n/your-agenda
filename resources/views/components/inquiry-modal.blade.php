@@ -8,7 +8,7 @@
 
         <div>
             <h2 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ __('お問い合わせ') }}</h2>
-            <p class="mt-1 text-sm text-ink-400 dark:text-ink-200">
+            <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">
                 {{ __('ご質問・不具合報告・機能追加のご要望など、お気軽にお送りください。') }}
             </p>
         </div>

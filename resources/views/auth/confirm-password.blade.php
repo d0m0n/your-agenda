@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-ink-500 dark:text-ink-200">
+    <div class="mb-4 text-sm text-ink-600 dark:text-ink-200">
         {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
     </div>
 

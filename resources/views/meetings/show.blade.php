@@ -4,7 +4,7 @@
     <x-slot name="header">
         <x-meeting-header :meeting="$meeting">
             <x-slot name="actions">
-                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-300 hover:underline">
+                <button type="button" onclick="window.print()" class="text-leather-500 dark:text-leather-200 hover:underline">
                     {{ __('印刷') }}
                 </button>
                 @can('manage')
@@ -12,10 +12,10 @@
                          ボタンとモーダルはDOM上別々の場所にあるが、x-confirm-delete-button
                          と同じくwindowイベント(open-modal/close-modal)経由で
                          橋渡しされるため、Alpineストアは不要。 --}}
-                    <button type="button" x-data x-on:click="$dispatch('open-modal', 'share-meeting-link')" class="text-leather-500 dark:text-leather-300 hover:underline">
+                    <button type="button" x-data x-on:click="$dispatch('open-modal', 'share-meeting-link')" class="text-leather-500 dark:text-leather-200 hover:underline">
                         {{ __('共有') }}
                     </button>
-                    <a href="{{ route('meetings.export', $meeting) }}" class="text-leather-500 dark:text-leather-300 hover:underline">
+                    <a href="{{ route('meetings.export', $meeting) }}" class="text-leather-500 dark:text-leather-200 hover:underline">
                         {{ __('ダウンロード') }}
                     </a>
                 @endcan
@@ -37,20 +37,20 @@
                     <div class="print-hidden p-6">
                         <h3 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ __('外部共有リンク') }}</h3>
                         @if ($meeting->public_token)
-                            <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">
+                            <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">
                                 {{ __('このリンクを知っている人は誰でも、ログインなしで次第を閲覧できます(Wi-Fi情報・メモは表示されません)。') }}
                             </p>
                             <div x-data="{ copied: false }" class="mt-3 flex flex-wrap items-center gap-2">
                                 <input type="text" readonly value="{{ $meeting->publicUrl() }}" x-ref="publicUrlInput" onclick="this.select()"
                                     class="flex-1 min-w-0 text-sm rounded-md border-paper-200 dark:border-ink-600 dark:bg-ink-900 dark:text-paper-100" />
                                 <button type="button" @click="navigator.clipboard.writeText($refs.publicUrlInput.value); copied = true; setTimeout(() => copied = false, 2000)"
-                                    class="text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">
+                                    class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">
                                     <span x-show="!copied">{{ __('コピー') }}</span>
                                     <span x-show="copied" x-cloak>{{ __('コピーしました') }}</span>
                                 </button>
                                 <form method="POST" action="{{ route('meetings.public-link.enable', $meeting) }}">
                                     @csrf
-                                    <button type="submit" class="text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('再発行') }}</button>
+                                    <button type="submit" class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('再発行') }}</button>
                                 </form>
                                 <x-confirm-delete-button
                                     id="disable-public-link"
@@ -61,12 +61,12 @@
                                 </x-confirm-delete-button>
                             </div>
                         @else
-                            <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">
+                            <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">
                                 {{ __('外部の人にも、ログイン不要で次第を共有できるリンクを発行できます。') }}
                             </p>
                             <form method="POST" action="{{ route('meetings.public-link.enable', $meeting) }}" class="mt-3">
                                 @csrf
-                                <button type="submit" class="inline-flex items-center text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">
+                                <button type="submit" class="inline-flex items-center text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">
                                     {{ __('公開リンクを発行する') }}
                                 </button>
                             </form>
@@ -87,7 +87,7 @@
 
                 {{-- 表題部: 会議名・開催日時・開催場所 --}}
                 <div class="px-6 pt-8 pb-6 sm:px-10 border-b border-dashed border-paper-200 dark:border-ink-600">
-                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-300 uppercase">
+                    <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">
                         {{ $meeting->organization->name }}
                     </p>
                     <h1 class="mt-1 font-serif text-2xl font-semibold text-ink-800 dark:text-paper-100">
@@ -95,11 +95,11 @@
                     </h1>
                     <dl class="mt-5 flex flex-wrap gap-x-10 gap-y-2 text-sm">
                         <div class="flex items-baseline gap-2">
-                            <dt class="text-ink-400 dark:text-ink-200">{{ __('開催日時') }}</dt>
+                            <dt class="text-ink-500 dark:text-ink-200">{{ __('開催日時') }}</dt>
                             <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->scheduleLabel() ?? '-' }}</dd>
                         </div>
                         <div class="flex items-baseline gap-2">
-                            <dt class="text-ink-400 dark:text-ink-200">{{ __('開催場所') }}</dt>
+                            <dt class="text-ink-500 dark:text-ink-200">{{ __('開催場所') }}</dt>
                             <dd class="font-medium text-ink-800 dark:text-paper-100">{{ $meeting->location ?? '-' }}</dd>
                         </div>
                     </dl>
@@ -120,11 +120,11 @@
                             <li class="border-b border-paper-200/60 dark:border-ink-700/60 pb-4 last:border-b-0 last:pb-0">
                                 <div class="flex items-center justify-between gap-4">
                                     <p class="text-sm font-medium text-ink-800 dark:text-paper-100">
-                                        <span class="font-serif text-leather-500 dark:text-leather-300">{{ $index + 1 }}.</span>
+                                        <span class="font-serif text-leather-500 dark:text-leather-200">{{ $index + 1 }}.</span>
                                         @if ($item->linkUrl() && $hasActiveAccess)
-                                            <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $item->title }}</a>
+                                            <a href="{{ $item->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $item->title }}</a>
                                         @elseif ($item->linkUrl())
-                                            <span class="text-ink-300 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
+                                            <span class="text-ink-400 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
                                                 {{ $item->title }}
                                                 <svg class="inline h-3.5 w-3.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
                                             </span>
@@ -133,7 +133,7 @@
                                         @endif
                                     </p>
                                     @if ($item->assigneeLabel())
-                                        <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
+                                        <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $item->assigneeLabel() }}</p>
                                     @endif
                                 </div>
 
@@ -142,11 +142,11 @@
                                         @foreach ($item->children as $childIndex => $child)
                                             <li class="flex items-center justify-between gap-4">
                                                 <p class="text-sm text-ink-700 dark:text-paper-200">
-                                                    <span class="font-serif text-leather-500 dark:text-leather-300">{{ sprintf('%02d', $childIndex + 1) }}.</span>
+                                                    <span class="font-serif text-leather-500 dark:text-leather-200">{{ sprintf('%02d', $childIndex + 1) }}.</span>
                                                     @if ($child->linkUrl() && $hasActiveAccess)
-                                                        <a href="{{ $child->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-300 hover:underline">{{ $child->title }}</a>
+                                                        <a href="{{ $child->linkUrl() }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ $child->title }}</a>
                                                     @elseif ($child->linkUrl())
-                                                        <span class="text-ink-300 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
+                                                        <span class="text-ink-400 dark:text-ink-300" title="{{ __('お支払い情報の登録後に閲覧できます') }}">
                                                             {{ $child->title }}
                                                             <svg class="inline h-3.5 w-3.5 align-text-top" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
                                                         </span>
@@ -155,7 +155,7 @@
                                                     @endif
                                                 </p>
                                                 @if ($child->assigneeLabel())
-                                                    <p class="text-sm text-ink-400 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
+                                                    <p class="text-sm text-ink-500 dark:text-ink-200 text-right shrink-0">{{ $child->assigneeLabel() }}</p>
                                                 @endif
                                             </li>
                                         @endforeach
@@ -163,7 +163,7 @@
                                 @endif
                             </li>
                         @empty
-                            <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
+                            <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('次第はまだ登録されていません。') }}</p>
                         @endforelse
                     </ol>
                 </div>
@@ -173,14 +173,14 @@
                     <div class="border-t border-dashed border-paper-200 dark:border-ink-600 bg-paper-200/40 dark:bg-ink-900/30 px-6 py-6 sm:px-10 space-y-5">
                         @if ($meeting->wifi_ssid || $meeting->wifi_password)
                             <div>
-                                <h3 class="text-xs font-semibold tracking-wide text-ink-400 dark:text-ink-200 uppercase mb-3">{{ __('Wi-Fi情報') }}</h3>
+                                <h3 class="text-xs font-semibold tracking-wide text-ink-500 dark:text-ink-200 uppercase mb-3">{{ __('Wi-Fi情報') }}</h3>
                                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                                     <div>
-                                        <dt class="text-ink-400 dark:text-ink-200">{{ __('Wi-Fi SSID') }}</dt>
+                                        <dt class="text-ink-500 dark:text-ink-200">{{ __('Wi-Fi SSID') }}</dt>
                                         <dd class="text-ink-800 dark:text-paper-100">{{ $meeting->wifi_ssid ?? '-' }}</dd>
                                     </div>
                                     <div>
-                                        <dt class="text-ink-400 dark:text-ink-200">{{ __('Wi-Fi パスワード') }}</dt>
+                                        <dt class="text-ink-500 dark:text-ink-200">{{ __('Wi-Fi パスワード') }}</dt>
                                         <dd class="text-ink-800 dark:text-paper-100">{{ $meeting->wifi_password ?? '-' }}</dd>
                                     </div>
                                 </dl>
@@ -189,7 +189,7 @@
 
                         @if ($meeting->memo)
                             <div>
-                                <h3 class="text-xs font-semibold tracking-wide text-ink-400 dark:text-ink-200 uppercase mb-3">{{ __('メモ') }}</h3>
+                                <h3 class="text-xs font-semibold tracking-wide text-ink-500 dark:text-ink-200 uppercase mb-3">{{ __('メモ') }}</h3>
                                 <p class="text-sm text-ink-800 dark:text-paper-100 whitespace-pre-wrap">{{ $meeting->memo }}</p>
                             </div>
                         @endif

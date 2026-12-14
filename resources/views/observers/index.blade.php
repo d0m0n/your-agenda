@@ -18,8 +18,8 @@
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('氏名') }}</th>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-400 dark:text-ink-200 uppercase tracking-wider">{{ __('ログインID(メール)') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('氏名') }}</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('ログインID(メール)') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
@@ -27,9 +27,9 @@
                             @forelse ($observers as $observer)
                                 <tr>
                                     <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $observer->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-400 dark:text-ink-200">{{ $observer->email }}</td>
+                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $observer->email }}</td>
                                     <td class="px-6 py-3 whitespace-nowrap text-right text-sm space-x-3">
-                                        <a href="{{ route('observers.edit', $observer) }}" class="text-leather-500 dark:text-leather-300 hover:underline">{{ __('編集') }}</a>
+                                        <a href="{{ route('observers.edit', $observer) }}" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('編集') }}</a>
                                         <x-confirm-delete-button
                                             :id="'delete-observer-'.$observer->id"
                                             :action="route('observers.destroy', $observer)"
@@ -40,7 +40,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="3" class="px-6 py-4 text-center text-sm text-ink-400 dark:text-ink-200">{{ __('オブザーブユーザーはいません。') }}</td>
+                                    <td colspan="3" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('オブザーブユーザーはいません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -48,7 +48,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('settings.edit') }}" class="text-sm text-ink-500 dark:text-ink-200 hover:underline">{{ __('基本設定に戻る') }}</a>
+            <a href="{{ route('settings.edit') }}" class="text-sm text-ink-600 dark:text-ink-200 hover:underline">{{ __('基本設定に戻る') }}</a>
         </div>
     </div>
 </x-app-layout>

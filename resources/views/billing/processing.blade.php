@@ -33,7 +33,7 @@
         <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-8 text-center">
                 <div x-show="checking">
-                    <svg class="mx-auto h-10 w-10 animate-spin text-leather-500 dark:text-leather-300" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <svg class="mx-auto h-10 w-10 animate-spin text-leather-500 dark:text-leather-200" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <circle class="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" />
                         <path class="opacity-90" d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
                     </svg>

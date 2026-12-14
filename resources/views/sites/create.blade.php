@@ -22,7 +22,7 @@
                         <x-input-label for="zip_file" :value="__('議案ファイル(Zip / PDF / 画像)')" />
                         <input id="zip_file" name="zip_file" type="file" accept=".zip,.pdf,.jpg,.jpeg,.png,.gif,.webp" required
                             class="mt-1 block w-full text-sm text-ink-800 dark:text-paper-100 border border-ink-200 dark:border-ink-600 rounded-md cursor-pointer file:mr-3 file:px-3 file:py-1.5 file:border-0 file:rounded-l-md file:bg-ink-50 file:text-ink-600 hover:file:bg-ink-100 dark:file:bg-ink-700 dark:file:text-paper-100 dark:hover:file:bg-ink-600 focus:outline-none" />
-                        <p class="mt-2 text-xs text-ink-400 dark:text-ink-200">
+                        <p class="mt-2 text-xs text-ink-500 dark:text-ink-200">
                             {{ __('Zipの場合はgian.htmをZip直下、もしくは1階層下のフォルダに配置してください。PDF・画像はファイル名を問わずそのまま公開できます。サイズは200MBまでです。') }}
                         </p>
                         <x-input-error :messages="$errors->get('zip_file')" class="mt-2" />
@@ -30,7 +30,7 @@
                     </div>
 
                     <div class="flex items-center justify-end gap-4">
-                        <a href="{{ route('sites.index') }}" class="text-sm text-ink-500 dark:text-ink-200 hover:underline">{{ __('キャンセル') }}</a>
+                        <a href="{{ route('sites.index') }}" class="text-sm text-ink-600 dark:text-ink-200 hover:underline">{{ __('キャンセル') }}</a>
                         <x-primary-button class="disabled:opacity-50 disabled:cursor-not-allowed" x-bind:disabled="uploading">
                             <span x-show="!uploading">{{ __('アップロード') }}</span>
                             <span x-show="uploading" x-cloak>{{ __('アップロード中…') }}</span>

@@ -3,7 +3,7 @@
     $value = fn (string $field) => old($field, $m?->{$field});
 @endphp
 
-<p class="text-xs text-ink-400 dark:text-ink-200">
+<p class="text-xs text-ink-500 dark:text-ink-200">
     <span class="text-red-600 dark:text-red-400">*</span> {{ __('は必須項目です。') }}
 </p>
 
@@ -52,7 +52,7 @@
                 <option value="{{ $department->id }}" @selected(old('department_id', $m?->department_id) == $department->id)>{{ $department->name }}</option>
             @endforeach
         </select>
-        <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">{{ __('小委員会・小会議など、組織内の所属部署です。') }}</p>
+        <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">{{ __('小委員会・小会議など、組織内の所属部署です。') }}</p>
         <x-input-error :messages="$errors->get('department_id')" class="mt-2" />
     </div>
 
@@ -141,7 +141,7 @@
         @endif
         <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp"
             class="mt-2 block w-full text-sm text-ink-800 dark:text-paper-100 border border-ink-200 dark:border-ink-600 rounded-md cursor-pointer file:mr-3 file:px-3 file:py-1.5 file:border-0 file:rounded-l-md file:bg-ink-50 file:text-ink-600 hover:file:bg-ink-100 dark:file:bg-ink-700 dark:file:text-paper-100 dark:hover:file:bg-ink-600 focus:outline-none" />
-        <p class="mt-1 text-xs text-ink-400 dark:text-ink-200">{{ __('jpg / png / webp形式。自動でリサイズされます。') }}</p>
+        <p class="mt-1 text-xs text-ink-500 dark:text-ink-200">{{ __('jpg / png / webp形式。自動でリサイズされます。') }}</p>
         <x-input-error :messages="$errors->get('photo')" class="mt-2" />
     </div>
 </div>

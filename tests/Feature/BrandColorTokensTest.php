@@ -32,4 +32,40 @@ class BrandColorTokensTest extends TestCase
 
         $this->assertSame([], $offenders, "gray-*ではなくブランドトークン(ink/paper)を使ってください:\n".implode("\n", $offenders));
     }
+
+    /**
+     * 文字色と背景のコントラストがWCAG AA(4.5:1)を下回る組み合わせを禁止する。
+     * ライトの背景はpaper-50/100/200、ダークの背景はink-700/800/900が基本のため、
+     * それぞれで基準を満たさない文字色をビューから排除しておく。
+     * (ライト: ink-300は約2.8:1。ダーク: leather-300は約4.1〜4.5:1、
+     * ink-400〜600は約3.4:1以下、paper-100の半透明40/50%は約3.7〜4.9:1)
+     */
+    public function test_views_do_not_use_low_contrast_text_colors(): void
+    {
+        $patterns = [
+            'ライト: text-ink-300' => '/(?<![\w:\/-])(?:(?!dark:)[a-z-]+:)*text-ink-300(?![\w\/-])/',
+            'ダーク: text-leather-300' => '/dark:(?:[a-z-]+:)*text-leather-300(?![\w\/-])/',
+            // ink-700〜900は明るい真鍮色ボタン上の文字(dark:bg-brass-400)で使うため対象外
+            'ダーク: text-ink-400〜600' => '/dark:(?:[a-z-]+:)*text-ink-[4-6]00(?![\w\/-])/',
+            'ダーク: text-paper-100/40・50' => '/dark:(?:[a-z-]+:)*text-paper-100\/[45]0(?![\w-])/',
+        ];
+
+        $offenders = [];
+
+        foreach (File::allFiles(resource_path('views')) as $file) {
+            if (preg_match('#/(emails|exports)/#', $file->getPathname())) {
+                continue;
+            }
+
+            foreach (file($file->getPathname()) as $number => $line) {
+                foreach ($patterns as $label => $pattern) {
+                    if (preg_match($pattern, $line)) {
+                        $offenders[] = $file->getRelativePathname().':'.($number + 1).' '.$label;
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $offenders, "読みにくい文字色が使われています:\n".implode("\n", $offenders));
+    }
 }

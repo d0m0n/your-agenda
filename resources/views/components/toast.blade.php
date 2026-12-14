@@ -17,7 +17,7 @@
             <path d="M9 12l2 2 4-4" />
         </svg>
         <p class="text-sm text-ink-600 dark:text-paper-100">{{ session('status') }}</p>
-        <button type="button" @click="show = false" class="ml-auto shrink-0 text-ink-300 hover:text-ink-500 dark:hover:text-ink-100">
+        <button type="button" @click="show = false" class="ml-auto shrink-0 text-ink-400 hover:text-ink-600 dark:hover:text-ink-100">
             <span class="sr-only">{{ __('閉じる') }}</span>
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" />

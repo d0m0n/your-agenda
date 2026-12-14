@@ -29,7 +29,7 @@
 
         $paneCardClass = 'bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 shadow-md sm:rounded-lg overflow-hidden';
         $paneHeaderClass = 'flex items-center gap-3 px-6 pt-5 pb-4 sm:px-8 border-b border-dashed border-paper-200 dark:border-ink-600';
-        $paneIconClass = 'h-5 w-5 shrink-0 text-leather-500 dark:text-leather-300';
+        $paneIconClass = 'h-5 w-5 shrink-0 text-leather-500 dark:text-leather-200';
         $paneBodyClass = 'px-6 py-5 sm:px-8';
     @endphp
 
@@ -40,19 +40,19 @@
                 @if ($isNewOrganization)
                     <div class="rounded-lg border border-dashed border-leather-300 dark:border-leather-600 bg-leather-50 dark:bg-leather-700/10 p-6">
                         <h3 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">{{ __('ようこそ、「あなた(の)次第」へ') }}</h3>
-                        <p class="mt-1 text-sm text-ink-500 dark:text-ink-200">{{ __('まずは以下から始めてみましょう。') }}</p>
+                        <p class="mt-1 text-sm text-ink-600 dark:text-ink-200">{{ __('まずは以下から始めてみましょう。') }}</p>
                         <ol class="mt-4 space-y-3">
                             <li class="flex items-center gap-3">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leather-500 text-xs font-medium text-white">1</span>
-                                <a href="{{ route('members.create') }}" class="text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('メンバーを登録する') }}</a>
+                                <a href="{{ route('members.create') }}" class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('メンバーを登録する') }}</a>
                             </li>
                             <li class="flex items-center gap-3">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leather-500 text-xs font-medium text-white">2</span>
-                                <a href="{{ route('meetings.create') }}" class="text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('最初の会議を作成する') }}</a>
+                                <a href="{{ route('meetings.create') }}" class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('最初の会議を作成する') }}</a>
                             </li>
                             <li class="flex items-center gap-3">
                                 <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-leather-500 text-xs font-medium text-white">3</span>
-                                <a href="{{ route('settings.edit') }}" class="text-sm font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('組織情報・ヘッダー画像を設定する') }}</a>
+                                <a href="{{ route('settings.edit') }}" class="text-sm font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('組織情報・ヘッダー画像を設定する') }}</a>
                             </li>
                         </ol>
                     </div>
@@ -75,10 +75,10 @@
                             <ul>
                                 @forelse ($meetings as $meeting)
                                     <li class="py-3 first:pt-0 last:pb-0 border-b border-dashed border-paper-200 dark:border-ink-700 last:border-b-0">
-                                        <a href="{{ route('meetings.show', $meeting) }}" class="text-sm font-medium text-ink-700 dark:text-paper-100 hover:text-leather-500 dark:hover:text-leather-300 hover:underline">
+                                        <a href="{{ route('meetings.show', $meeting) }}" class="text-sm font-medium text-ink-700 dark:text-paper-100 hover:text-leather-500 dark:hover:text-leather-200 hover:underline">
                                             {{ $meeting->name }}
                                         </a>
-                                        <p class="text-xs text-ink-400 dark:text-ink-200">
+                                        <p class="text-xs text-ink-500 dark:text-ink-200">
                                             {{ $meeting->scheduleLabel() }}
                                             @if ($meeting->location)
                                                 ・{{ $meeting->location }}
@@ -86,11 +86,11 @@
                                         </p>
                                     </li>
                                 @empty
-                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('予定なし') }}</p>
+                                    <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('予定なし') }}</p>
                                 @endforelse
                             </ul>
                             @can('manage')
-                                <a href="{{ route('meetings.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('すべて見る') }}</a>
+                                <a href="{{ route('meetings.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('すべて見る') }}</a>
                             @endcan
                         </div>
                     </div>
@@ -112,9 +112,9 @@
                                     src="https://calendar.google.com/calendar/embed?src={{ urlencode($organization->google_calendar_id) }}&ctz=Asia%2FTokyo&showTitle=0&showNav=0&showTabs=0&showCalendars=0&showPrint=0&showTz=0"
                                     class="w-full h-[360px] border border-paper-200 dark:border-ink-700 rounded-md" loading="lazy"></iframe>
                             @else
-                                <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('Googleカレンダーが設定されていません。') }}</p>
+                                <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('Googleカレンダーが設定されていません。') }}</p>
                                 @can('manage')
-                                    <a href="{{ route('settings.edit') }}" class="mt-2 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('基本設定で設定する') }}</a>
+                                    <a href="{{ route('settings.edit') }}" class="mt-2 inline-block text-xs font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('基本設定で設定する') }}</a>
                                 @endcan
                             @endif
                         </div>
@@ -142,7 +142,7 @@
                                             <div class="h-8 w-8 rounded-full bg-ink-100 dark:bg-ink-700 @if($isToday) ring-2 ring-brass-400 @endif"></div>
                                         @endif
                                         <span class="text-ink-800 dark:text-paper-100 @if($isToday) font-semibold @endif">{{ $member->name }}</span>
-                                        <span class="text-ink-400 dark:text-ink-200">
+                                        <span class="text-ink-500 dark:text-ink-200">
                                             ({{ $member->birth_date->format('n/j') }}・{{ now()->year - $member->birth_date->year }}{{ __('歳') }})
                                         </span>
                                         @if ($isToday)
@@ -152,11 +152,11 @@
                                         @endif
                                     </li>
                                 @empty
-                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('今月誕生日のメンバーはいません。') }}</p>
+                                    <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('今月誕生日のメンバーはいません。') }}</p>
                                 @endforelse
                             </ul>
                             @can('manage')
-                                <a href="{{ route('members.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('メンバー一覧を見る') }}</a>
+                                <a href="{{ route('members.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('メンバー一覧を見る') }}</a>
                             @endcan
                         </div>
                     </div>
@@ -176,13 +176,13 @@
                                 @forelse ($materials as $material)
                                     <li class="flex items-center justify-between text-sm py-2 first:pt-0 last:pb-0 border-b border-dashed border-paper-200 dark:border-ink-700 last:border-b-0">
                                         <span class="text-ink-800 dark:text-paper-100">{{ $material->title }}</span>
-                                        <a href="{{ route('materials.download', $material) }}" class="text-leather-500 dark:text-leather-300 hover:underline text-xs font-medium">{{ __('ダウンロード') }}</a>
+                                        <a href="{{ route('materials.download', $material) }}" class="text-leather-500 dark:text-leather-200 hover:underline text-xs font-medium">{{ __('ダウンロード') }}</a>
                                     </li>
                                 @empty
-                                    <p class="text-sm text-ink-400 dark:text-ink-200">{{ __('資料はまだありません。') }}</p>
+                                    <p class="text-sm text-ink-500 dark:text-ink-200">{{ __('資料はまだありません。') }}</p>
                                 @endforelse
                             </ul>
-                            <a href="{{ route('materials.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-300 hover:underline">{{ __('すべて見る') }}</a>
+                            <a href="{{ route('materials.index') }}" class="mt-4 inline-block text-xs font-medium text-leather-500 dark:text-leather-200 hover:underline">{{ __('すべて見る') }}</a>
                         </div>
                     </div>
                 @endif
