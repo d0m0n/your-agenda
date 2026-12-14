@@ -2,6 +2,7 @@
     @php
         $isPlaceholder = fn (?string $value) => $value === null || str_contains($value, '［');
         $monthlyPrice = number_format(config('billing.monthly_price_yen'));
+        $plusPrice = number_format(config('billing.plus_price_yen'));
         $trialDays = config('billing.trial_days');
     @endphp
 
@@ -51,7 +52,8 @@
         <div>
             <dt>販売価格</dt>
             <dd>
-                月額{{ $monthlyPrice }}円(税込)。
+                スタンダードプラン: 月額{{ $monthlyPrice }}円(税込)。<br>
+                プラスプラン(スタンダードプランの全機能に加え、AIによる議事録の下書き作成機能を利用可能): 月額{{ $plusPrice }}円(税込)。<br>
                 登録から{{ $trialDays }}日間は無料でお試しいただけます(クレジットカード登録不要)。
                 トライアル終了後、継続利用にはお支払い情報のご登録が必要です。
             </dd>

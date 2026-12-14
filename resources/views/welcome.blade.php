@@ -48,18 +48,22 @@
                 'operatingSystem' => 'Web',
                 'url' => $ogUrl,
                 'description' => $ogDescription,
-                'offers' => [
+                'offers' => collect([
+                    ['name' => 'スタンダード', 'price' => config('billing.monthly_price_yen')],
+                    ['name' => 'プラス', 'price' => config('billing.plus_price_yen')],
+                ])->map(fn (array $plan) => [
                     '@type' => 'Offer',
-                    'price' => (string) config('billing.monthly_price_yen'),
+                    'name' => $plan['name'],
+                    'price' => (string) $plan['price'],
                     'priceCurrency' => 'JPY',
                     'priceSpecification' => [
                         '@type' => 'UnitPriceSpecification',
-                        'price' => (string) config('billing.monthly_price_yen'),
+                        'price' => (string) $plan['price'],
                         'priceCurrency' => 'JPY',
                         'billingIncrement' => 1,
                         'unitCode' => 'MON',
                     ],
-                ],
+                ])->all(),
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
         </script>
     </head>
@@ -263,6 +267,36 @@
                     <x-screenshot-placeholder label="次第の外部共有リンクのスクリーンショット" url="your-agenda/meetings/1" src="{{ asset('images/lp/public-link-screenshot.png') }}" />
                 </div>
             </div>
+
+            {{-- 機能5: AI議事録(プラス限定) --}}
+            @php
+                // 実画面のスクリーンショットを public/images/lp/minutes-screenshot.png に
+                // 置けば自動で差し替わる。無い間はプレースホルダーを表示する。
+                $minutesScreenshot = file_exists(public_path('images/lp/minutes-screenshot.png'))
+                    ? asset('images/lp/minutes-screenshot.png')
+                    : null;
+            @endphp
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <x-screenshot-placeholder label="AI議事録画面のスクリーンショット" url="your-agenda/meetings/1/minutes" :src="$minutesScreenshot" />
+                </div>
+                <div class="order-1 lg:order-2">
+                    <p class="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">
+                        AI議事録
+                        <span class="inline-flex items-center rounded-full bg-leather-50 dark:bg-leather-400/30 px-2 py-0.5 text-[11px] font-semibold tracking-normal normal-case text-leather-600 dark:text-leather-100">プラス限定</span>
+                    </p>
+                    <h3 class="mt-2 font-serif text-2xl font-bold text-ink-800 dark:text-paper-100">会議が終わったら、議事録はAIにおまかせ</h3>
+                    <p class="mt-4 text-sm leading-relaxed text-ink-600 dark:text-paper-100/70">
+                        会議の文字起こしを貼り付けるだけで、次第の流れに沿って議事録の下書きを作成します。
+                        議案や資料の中身もふまえてまとめるので、一から書くよりずっと手直しが楽になります。
+                    </p>
+                    <ul class="mt-4 space-y-2 text-sm text-ink-600 dark:text-paper-100/70">
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>次第の項目ごとに、発言や決まったことを整理</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>作成後は自由に手直しでき、そのまま印刷・PDF保存</li>
+                        <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">・</span>文字起こしは、お使いの録音アプリなどで作ったものをそのまま使える</li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         {{-- 選ばれる理由 --}}
@@ -291,33 +325,79 @@
         </section>
 
         {{-- 料金 --}}
-        <section id="pricing" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
+        @php
+            $plans = [
+                [
+                    'name' => 'スタンダード',
+                    'price' => config('billing.monthly_price_yen'),
+                    'lead' => '会議の準備と運営に必要なものが、ひと通りそろいます。',
+                    'recommended' => false,
+                    'features' => [
+                        'メンバー・会議・次第の管理を無制限に利用',
+                        '2GBの保存容量',
+                        '見るだけのメンバーも追加できる',
+                        '解約時のデータ一括ダウンロードに対応',
+                    ],
+                ],
+                [
+                    'name' => 'プラス',
+                    'price' => config('billing.plus_price_yen'),
+                    'lead' => '会議のあとの議事録づくりまで、まとめて楽になります。',
+                    'recommended' => true,
+                    'features' => [
+                        'スタンダードのすべての機能',
+                        'AIが議事録の下書きを作成',
+                        '次第・議案・資料の内容をふまえてまとめる',
+                        '仕上げた議事録は印刷・PDF保存して配布できる',
+                    ],
+                ],
+            ];
+        @endphp
+        <section id="pricing" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
             <p class="text-xs font-medium tracking-[0.2em] text-leather-500 dark:text-leather-200 uppercase">Pricing</p>
             <h2 class="mt-3 font-serif text-2xl sm:text-3xl font-bold text-ink-800 dark:text-paper-100">
                 毎月、タバコ1箱分。
             </h2>
             <p class="mt-3 text-sm text-ink-600 dark:text-paper-100/70">
-                それだけで、会議の準備がまるごと楽になります。
+                それだけで、会議の準備がまるごと楽になります。<br class="sm:hidden">議事録までおまかせなら、2箱分。
             </p>
 
-            <div class="mt-10 bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 rounded-xl shadow-md p-8 sm:p-10">
-                <p class="text-xs text-ink-500 dark:text-paper-100/60">1組織あたり</p>
-                <p class="mt-2 font-serif text-4xl font-bold text-ink-800 dark:text-paper-100">
-                    &yen; <span class="text-leather-500 dark:text-leather-200">{{ number_format(config('billing.monthly_price_yen')) }}</span> <span class="text-base font-normal text-ink-500 dark:text-paper-100/60">/ 月(税込)</span>
-                </p>
-                <p class="mt-2 text-xs text-leather-500 dark:text-leather-200 font-medium">
-                    まずは14日間、無料でお試しいただけます(クレジットカード登録不要)
-                </p>
-                <ul class="mt-6 text-sm text-ink-600 dark:text-paper-100/70 space-y-2 text-left max-w-sm mx-auto">
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>メンバー・会議・次第の管理を無制限に利用</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>2GBの保存容量</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>見るだけのメンバーも追加できる</li>
-                    <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>解約時のデータ一括ダウンロードに対応</li>
-                </ul>
-                <a href="{{ route('register') }}" class="mt-8 inline-flex items-center px-6 py-3 rounded-md bg-leather-500 hover:bg-leather-600 text-white font-semibold shadow-md transition-colors">
-                    無料ではじめる
-                </a>
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                @foreach ($plans as $plan)
+                    <div @class([
+                        'relative flex flex-col rounded-xl p-8 sm:p-10 bg-paper-50 dark:bg-ink-800',
+                        'border-2 border-leather-400 dark:border-leather-300 shadow-xl' => $plan['recommended'],
+                        'border border-paper-200 dark:border-ink-700 shadow-md' => ! $plan['recommended'],
+                    ])>
+                        @if ($plan['recommended'])
+                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center rounded-full bg-leather-500 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                                議事録もおまかせ
+                            </span>
+                        @endif
+                        <h3 class="font-serif text-xl font-bold text-ink-800 dark:text-paper-100">{{ $plan['name'] }}</h3>
+                        <p class="mt-2 text-sm text-ink-600 dark:text-paper-100/70 leading-relaxed">{{ $plan['lead'] }}</p>
+                        <p class="mt-6 text-xs text-ink-500 dark:text-paper-100/60">1組織あたり</p>
+                        <p class="mt-1 font-serif text-4xl font-bold text-ink-800 dark:text-paper-100">
+                            &yen; <span class="text-leather-500 dark:text-leather-200">{{ number_format($plan['price']) }}</span> <span class="text-base font-normal text-ink-500 dark:text-paper-100/60">/ 月(税込)</span>
+                        </p>
+                        <ul class="mt-6 text-sm text-ink-600 dark:text-paper-100/70 space-y-2">
+                            @foreach ($plan['features'] as $feature)
+                                <li class="flex items-start gap-2"><span class="text-leather-500 dark:text-leather-200 mt-0.5">✓</span>{{ $feature }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
             </div>
+
+            <p class="mt-8 text-sm text-leather-500 dark:text-leather-200 font-medium">
+                まずは14日間、無料でお試しいただけます(クレジットカード登録不要)
+            </p>
+            <p class="mt-2 text-xs text-ink-500 dark:text-paper-100/60 leading-relaxed">
+                無料お試し中は、プラスの機能も含めてすべてお使いいただけます。プランはご契約後もいつでも切り替えられます。
+            </p>
+            <a href="{{ route('register') }}" class="mt-8 inline-flex items-center px-6 py-3 rounded-md bg-leather-500 hover:bg-leather-600 text-white font-semibold shadow-md transition-colors">
+                無料ではじめる
+            </a>
         </section>
 
         {{-- 導入の流れ --}}
@@ -354,7 +434,9 @@
 
             <div class="mt-10 space-y-3">
                 @foreach ([
-                    ['q' => '無料お試し期間はありますか?', 'a' => '登録から14日間、クレジットカードのご登録なしですべての機能をお試しいただけます。14日を過ぎるとお支払い情報のご登録が必要になります。'],
+                    ['q' => '無料お試し期間はありますか?', 'a' => '登録から14日間、クレジットカードのご登録なしで、プラスの機能も含めたすべての機能をお試しいただけます。14日を過ぎるとお支払い情報のご登録が必要になります。'],
+                    ['q' => 'スタンダードとプラスの違いは?', 'a' => '違いは、AIによる議事録の下書き作成を使えるかどうかだけです。そのほかの機能や保存容量は同じです。プランはご契約後もいつでも切り替えられ、差額は次回のご請求に反映されます。'],
+                    ['q' => '録音から直接議事録を作れますか?', 'a' => '録音データそのものには対応していません。スマートフォンの録音アプリやオンライン会議ツールなどで作った文字起こしを貼り付けてお使いください。'],
                     ['q' => '複数のグループや部署でも使えますか?', 'a' => '組織単位でのご契約となります。グループ・部署ごとにご利用いただく場合は、それぞれ組織登録をお願いしております。'],
                     ['q' => 'セキュリティは大丈夫ですか?', 'a' => '組織ごとにデータを完全に分離しており、他組織のデータには一切アクセスできない設計になっています。'],
                     ['q' => '解約したらデータはどうなりますか?', 'a' => '解約前に、作成した次第・議案を一括でダウンロードいただけます。データを手元に残したまま解約できます。'],

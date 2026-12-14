@@ -2,6 +2,7 @@
     @php
         $isPlaceholder = fn (?string $value) => $value === null || str_contains($value, '［');
         $monthlyPrice = number_format(config('billing.monthly_price_yen'));
+        $plusPrice = number_format(config('billing.plus_price_yen'));
         $trialDays = config('billing.trial_days');
         $gracePeriodDays = config('billing.deletion_grace_period_days');
     @endphp
@@ -44,7 +45,8 @@
 
     <h2>第5条(利用料金・お支払い)</h2>
     <p>
-        本サービスは月額{{ $monthlyPrice }}円(税込)の有料サービスです。登録から{{ $trialDays }}日間は無料でお試しいただけます。
+        本サービスは有料サービスであり、利用料金はスタンダードプランが月額{{ $monthlyPrice }}円(税込)、プラスプランが月額{{ $plusPrice }}円(税込)です。登録から{{ $trialDays }}日間は無料でお試しいただけます(無料お試し期間中は、プラスプランの機能も含めてご利用いただけます)。
+        ご契約中のプラン変更は、基本設定画面からいつでも行えます。変更に伴う差額は、決済代行会社の計算に基づき次回以降のご請求に反映されます。
         お支払い情報は、決済代行会社(Stripe, Inc.)を通じて処理され、以降は毎月自動的に更新・課金されます。
         利用料金の返金は、法令に別段の定めがある場合を除き、原則として行いません。
     </p>
