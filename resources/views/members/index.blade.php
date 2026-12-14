@@ -1,11 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
-            <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight">
+            <h2 class="font-serif text-xl font-semibold text-ink-800 dark:text-paper-100 leading-tight whitespace-nowrap">
                 @can('manage') {{ __('メンバー管理') }} @else {{ __('メンバー一覧') }} @endcan
             </h2>
             <div class="flex items-center gap-4">
-                <div x-data class="inline-flex rounded-md border border-paper-200 dark:border-ink-700 overflow-hidden text-sm">
+                {{-- スマホ幅では表形式に意味がないため常にカード形式で表示し、切り替えも隠す --}}
+                <div x-data class="hidden md:inline-flex rounded-md border border-paper-200 dark:border-ink-700 overflow-hidden text-sm">
                     <button type="button" @click="$store.membersView.set('table')"
                         :class="$store.membersView.mode === 'table' ? 'bg-leather-500 text-white' : 'bg-paper-50 dark:bg-ink-800 text-ink-600 dark:text-ink-100'"
                         class="px-3 py-1.5 transition-colors">
@@ -43,7 +44,7 @@
         };
     @endphp
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div x-data class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             @if ($errors->any())
@@ -59,14 +60,14 @@
             @can('manage')
                 <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-6">
                     <h3 class="text-sm font-semibold text-ink-600 dark:text-ink-100 mb-3">{{ __('CSV一括登録') }}</h3>
-                    <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
                         <a href="{{ route('members.csv-template') }}" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                             {{ __('CSVテンプレートをダウンロード') }}
                         </a>
                         <a href="{{ route('members.export') }}" class="text-sm text-leather-500 dark:text-leather-200 hover:underline">
                             {{ __('登録メンバーをCSVでダウンロード') }}
                         </a>
-                        <form method="POST" action="{{ route('members.import') }}" enctype="multipart/form-data" class="flex items-center gap-2">
+                        <form method="POST" action="{{ route('members.import') }}" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2">
                             @csrf
                             <input type="file" name="csv_file" accept=".csv,text/csv" required
                                 class="text-sm text-ink-800 dark:text-paper-100 border border-ink-200 dark:border-ink-600 rounded-md cursor-pointer file:mr-3 file:px-3 file:py-1.5 file:border-0 file:rounded-l-md file:bg-ink-50 file:text-ink-600 hover:file:bg-ink-100 dark:file:bg-ink-700 dark:file:text-paper-100 dark:hover:file:bg-ink-600 focus:outline-none" />
@@ -76,7 +77,7 @@
                 </div>
             @endcan
 
-            <div x-show="$store.membersView.mode === 'table'" x-cloak class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div x-show="$store.membersView.mode === 'table' && $store.membersView.wide" x-cloak class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
                         <thead class="bg-paper-200 dark:bg-ink-700">
@@ -145,7 +146,7 @@
                 </div>
             </div>
 
-            <div x-show="$store.membersView.mode === 'card'" x-cloak class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div x-show="$store.membersView.mode === 'card' || ! $store.membersView.wide" x-cloak class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @forelse ($members as $member)
                     <a href="{{ route('members.show', $member) }}"
                         class="group block bg-paper-50 dark:bg-ink-800 border border-paper-200 dark:border-ink-700 rounded-lg shadow-sm hover:shadow-md transition-shadow p-5">

@@ -75,4 +75,23 @@ class MeetingSortTest extends TestCase
 
         $response->assertOk();
     }
+
+    /**
+     * スマホ幅では表の見出し(並び替えリンク)を隠すため、代わりの並び替えバーを
+     * 表の外に出している。見出しと同じ並び替えURLが揃っていること。
+     */
+    public function test_meeting_index_offers_sort_links_outside_the_table_for_narrow_screens(): void
+    {
+        $organization = Organization::factory()->create();
+        $user = User::factory()->for($organization, 'organization')->create();
+
+        $response = $this->actingAs($user)->get(route('meetings.index'));
+
+        $content = $response->getContent();
+        $sortBar = substr($content, strpos($content, '並び替え'), strpos($content, '<table') - strpos($content, '並び替え'));
+
+        foreach (['held_at', 'name', 'location'] as $column) {
+            $this->assertStringContainsString('sort='.$column, $sortBar);
+        }
+    }
 }

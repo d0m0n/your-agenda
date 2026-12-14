@@ -7,7 +7,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-12"
+    <div class="py-6 sm:py-12"
         x-data="{
             checking: true,
             attempts: 0,

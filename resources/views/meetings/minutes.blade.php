@@ -5,7 +5,7 @@
         <x-meeting-header :meeting="$meeting" />
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             @if (session('skippedAttachments') && count(session('skippedAttachments')) > 0)

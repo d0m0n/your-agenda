@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             @can('manage')
@@ -38,30 +38,30 @@
             @endcan
 
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
-                        <thead class="bg-paper-200 dark:bg-ink-700">
-                            <tr>
+                <div class="md:overflow-x-auto">
+                    <table class="block md:table min-w-full divide-y divide-paper-200 dark:divide-ink-700">
+                        <thead class="hidden md:table-header-group bg-paper-200 dark:bg-ink-700">
+                            <tr class="block md:table-row px-4 py-3 md:p-0">
                                 <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('タイトル') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('アップロード者') }}</th>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">{{ __('日時') }}</th>
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
-                        <tbody class="bg-paper-50 dark:bg-ink-800 divide-y divide-paper-200 dark:divide-ink-700">
+                        <tbody class="block md:table-row-group bg-paper-50 dark:bg-ink-800 divide-y divide-paper-200 dark:divide-ink-700">
                             @forelse ($materials as $material)
-                                <tr x-data="{ replacing: {{ old('material_id') == $material->id ? 'true' : 'false' }} }">
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $material->title }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $material->user?->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
+                                <tr x-data="{ replacing: {{ old('material_id') == $material->id ? 'true' : 'false' }} }" class="block md:table-row px-4 py-3 md:p-0">
+                                    <td class="block md:table-cell md:px-6 md:py-3 md:whitespace-nowrap text-base md:text-sm font-medium md:font-normal text-ink-800 dark:text-paper-100">{{ $material->title }}</td>
+                                    <td class="block md:table-cell md:px-6 md:py-3 md:whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $material->user?->name }}</td>
+                                    <td class="block md:table-cell md:px-6 md:py-3 md:whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">
                                         {{ $material->created_at->jst()->format('Y-m-d H:i') }}
                                         @unless ($material->updated_at->equalTo($material->created_at))
                                             <br>
                                             <span class="text-xs">{{ __('差し替え') }}: {{ $material->updated_at->jst()->format('Y-m-d H:i') }}</span>
                                         @endunless
                                     </td>
-                                    <td class="px-6 py-3 text-right text-sm">
-                                        <div class="flex items-center justify-end gap-3">
+                                    <td class="block md:table-cell mt-2 md:mt-0 md:px-6 md:py-3 text-left md:text-right text-sm">
+                                        <div class="flex flex-wrap items-center md:justify-end gap-x-4 gap-y-2">
                                             <a href="{{ route('materials.download', $material) }}" target="_blank" rel="noopener noreferrer" class="text-leather-500 dark:text-leather-200 hover:underline">{{ __('ダウンロード') }}</a>
                                             @can('manage')
                                                 <button type="button" @click="replacing = !replacing" class="text-xs text-ink-600 dark:text-ink-200 hover:underline">{{ __('差し替え') }}</button>
@@ -75,7 +75,7 @@
                                         </div>
                                         @can('manage')
                                             <form x-show="replacing" x-cloak method="POST" action="{{ route('materials.update', $material) }}"
-                                                enctype="multipart/form-data" class="mt-2 flex flex-col items-end gap-2"
+                                                enctype="multipart/form-data" class="mt-2 flex flex-col items-start md:items-end gap-2"
                                                 x-data="uploadProgress()" @submit.prevent="submitViaXhr">
                                                 @csrf
                                                 @method('PUT')
@@ -100,8 +100,8 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('資料はまだありません。') }}</td>
+                                <tr class="block md:table-row px-4 py-3 md:p-0">
+                                    <td colspan="4" class="block md:table-cell px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('資料はまだありません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

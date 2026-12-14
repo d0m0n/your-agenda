@@ -7,13 +7,21 @@ window.Alpine = Alpine;
  * バー領域、表示自体は本文領域と、レイアウト上は別ツリーになるため
  * Alpineのstoreで状態を共有する。
  */
+const wideQuery = window.matchMedia('(min-width: 768px)');
+
 Alpine.store('membersView', {
     mode: localStorage.getItem('membersViewMode') || 'table',
+    // スマホ幅(md未満)では表形式を使わず、常にカード形式で表示する
+    wide: wideQuery.matches,
 
     set(mode) {
         this.mode = mode;
         localStorage.setItem('membersViewMode', mode);
     },
+});
+
+wideQuery.addEventListener('change', (event) => {
+    Alpine.store('membersView').wide = event.matches;
 });
 
 /**

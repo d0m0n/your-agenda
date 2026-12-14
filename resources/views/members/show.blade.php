@@ -38,7 +38,7 @@
         $hasBackNotes = $member->birth_date || $member->gender || $member->hobby || $member->motto || $snsAccounts;
     @endphp
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
 
             {{-- 印刷した名刺を模したカード。表面(氏名・役職・連絡先)と

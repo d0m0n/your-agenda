@@ -12,7 +12,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-paper-50 dark:bg-ink-800 shadow-sm sm:rounded-lg p-8 text-center">
                 <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brass-100 dark:bg-brass-600/25">

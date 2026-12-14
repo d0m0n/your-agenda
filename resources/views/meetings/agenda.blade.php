@@ -5,7 +5,7 @@
         <x-meeting-header :meeting="$meeting" />
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         {{-- data-preserve-scroll: この中のフォーム送信後、再読み込みされても元のスクロール位置に戻す(resources/js/app.js) --}}
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6" data-preserve-scroll>
 

@@ -27,13 +27,27 @@
         };
     @endphp
 
-    <div class="py-12">
+    <div class="py-6 sm:py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
+            {{-- スマホ幅では表の見出しを隠すため、並び替えはこのバーから行う --}}
+            <div class="md:hidden flex flex-wrap items-center gap-x-4 gap-y-1 px-4 text-sm">
+                <span class="text-ink-500 dark:text-ink-200">{{ __('並び替え') }}</span>
+                @foreach (['held_at' => __('開催日時'), 'name' => __('会議名'), 'location' => __('開催場所')] as $column => $label)
+                    <a href="{{ $sortUrl($column) }}"
+                        @class([
+                            'py-1',
+                            'font-medium text-ink-800 dark:text-paper-100 underline underline-offset-4 decoration-leather-400' => $sort === $column,
+                            'text-ink-600 dark:text-ink-100' => $sort !== $column,
+                        ])>{{ $label }}{{ $sortIcon($column) }}</a>
+                @endforeach
+            </div>
+
+            {{-- md以上は表、スマホ幅は各行を縦積みのカード状に組み替える(同じマークアップを使い回す) --}}
             <div class="bg-paper-50 dark:bg-ink-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-paper-200 dark:divide-ink-700">
-                        <thead class="bg-paper-200 dark:bg-ink-700">
+                <div class="md:overflow-x-auto">
+                    <table class="block md:table min-w-full divide-y divide-paper-200 dark:divide-ink-700">
+                        <thead class="hidden md:table-header-group bg-paper-200 dark:bg-ink-700">
                             <tr>
                                 <th class="px-6 py-3 text-left text-xs font-medium text-ink-500 dark:text-ink-200 uppercase tracking-wider">
                                     <a href="{{ $sortUrl('name') }}" class="hover:text-ink-600 dark:hover:text-paper-100">{{ __('会議名') }}{{ $sortIcon('name') }}</a>
@@ -47,13 +61,13 @@
                                 <th class="px-6 py-3"></th>
                             </tr>
                         </thead>
-                        <tbody class="bg-paper-50 dark:bg-ink-800 divide-y divide-paper-200 dark:divide-ink-700">
+                        <tbody class="block md:table-row-group bg-paper-50 dark:bg-ink-800 divide-y divide-paper-200 dark:divide-ink-700">
                             @forelse ($meetings as $meeting)
-                                <tr x-data x-on:click="window.location = '{{ route('meetings.show', $meeting) }}'" class="cursor-pointer hover:bg-paper-200/40 dark:hover:bg-ink-700/50 transition-colors">
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-800 dark:text-paper-100">{{ $meeting->name }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
-                                    <td class="px-6 py-3 whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->location }}</td>
-                                    <td class="px-4 py-2 whitespace-nowrap text-right text-sm" x-on:click.stop>
+                                <tr x-data x-on:click="window.location = '{{ route('meetings.show', $meeting) }}'" class="relative block md:table-row px-4 py-3 md:p-0 cursor-pointer hover:bg-paper-200/40 dark:hover:bg-ink-700/50 transition-colors">
+                                    <td class="block md:table-cell pr-36 md:px-6 md:py-3 md:whitespace-nowrap text-base md:text-sm font-medium md:font-normal text-ink-800 dark:text-paper-100">{{ $meeting->name }}</td>
+                                    <td class="block md:table-cell mt-1 md:mt-0 md:px-6 md:py-3 md:whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->scheduleLabel() }}</td>
+                                    <td class="block md:table-cell md:px-6 md:py-3 md:whitespace-nowrap text-sm text-ink-500 dark:text-ink-200">{{ $meeting->location }}</td>
+                                    <td class="absolute top-2 right-2 md:static md:table-cell md:px-4 md:py-2 whitespace-nowrap text-right text-sm" x-on:click.stop>
                                         @can('manage')
                                             <div class="inline-flex items-center gap-1" x-data="rowMenu">
                                                 <a href="{{ route('meetings.agenda', $meeting) }}" class="inline-flex items-center px-3 py-1.5 rounded-md text-leather-500 dark:text-leather-200 hover:bg-paper-200/70 dark:hover:bg-ink-700 focus:outline-none focus:ring-2 focus:ring-leather-400">{{ __('次第編集') }}</a>
@@ -92,8 +106,8 @@
                                     </td>
                                 </tr>
                             @empty
-                                <tr>
-                                    <td colspan="4" class="px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('登録されている会議はありません。') }}</td>
+                                <tr class="block md:table-row">
+                                    <td colspan="4" class="block md:table-cell px-6 py-4 text-center text-sm text-ink-500 dark:text-ink-200">{{ __('登録されている会議はありません。') }}</td>
                                 </tr>
                             @endforelse
                         </tbody>

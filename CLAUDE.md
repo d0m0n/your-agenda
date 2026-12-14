@@ -179,6 +179,14 @@
     ボタン位置からfixed配置する(Alpineの`rowMenu`、画面下端では上に開く)。
     削除確認モーダルは非表示のメニュー内に置けないため、ボタンと切り離した
     `x-confirm-delete-modal`を新設(`x-confirm-delete-button`も内部でこれを使う)
+  - スマホ幅(md未満)対応: 会議一覧・資料置き場・オブザーブユーザー一覧は、
+    同じ表のマークアップをmd未満で`block`に切り替えて1件ずつ縦積みの
+    カード状に表示する(`block md:table`/`md:table-row`/`md:table-cell`、
+    見出しは`hidden md:table-header-group`)。会議一覧は見出しの並び替え
+    リンクが隠れるため、表の上にスマホ専用の並び替えバーを置く。
+    メンバー一覧はmd未満では常にカード形式で表示し、表形式/カード形式の
+    切り替えも隠す(`membersView`ストアの`wide`、`matchMedia`で追従)。
+    各画面の上下余白は`py-6 sm:py-12`
 
 ## 開発環境
 - Docker + Laravel Sail
