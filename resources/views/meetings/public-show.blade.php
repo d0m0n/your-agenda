@@ -33,7 +33,7 @@
             </div>
         </header>
 
-        <div class="py-12 print:py-0">
+        <div class="py-6 sm:py-12 print:py-0">
             <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 print:max-w-none print:mx-0 print:px-0">
 
                 <div class="print-sheet bg-paper-50 dark:bg-ink-800 shadow-md sm:rounded-lg overflow-hidden border border-paper-200 dark:border-ink-700 print:rounded-none">

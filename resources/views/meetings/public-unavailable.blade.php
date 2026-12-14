@@ -26,7 +26,7 @@
             </div>
         </header>
 
-        <div class="py-20">
+        <div class="py-12 sm:py-20">
             <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <h1 class="font-serif text-lg font-semibold text-ink-800 dark:text-paper-100">
                     {{ __('このページは現在ご利用いただけません') }}
