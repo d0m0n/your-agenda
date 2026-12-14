@@ -618,9 +618,8 @@
   Claude用コンテンツブロックへ組み立てる。対応形式はPDF・画像
   (jpg/jpeg/png/gif/webp)・Zip議案内のgian.htm(プレーンHTMLとして
   `strip_tags()`後にテキストブロック化。`<meta charset>`からShift_JIS等を
-  判定してUTF-8へ変換)・txt/csv資料のみ。`MeetingArchiveExportService`
-  (次第の一括ダウンロード)はmaterialをeager loadしておらず資料が漏れる
-  欠陥があるが、ここでは同じ欠陥を再現しないよう両方読み込む。
+  判定してUTF-8へ変換)・txt/csv資料のみ。次第項目のsite・materialの
+  両方を読み込む(`MeetingArchiveExportService`と同じ方針)。
   docx/xlsx/pptx等は変換用ライブラリを導入しない方針(root権限が無い)の
   ため自動読み込み対象外とし、`skipped`配列に理由付きで記録して画面上に
   表示する(黙って無視しない)。`config('claude.max_attachment_bytes')`/
@@ -821,6 +820,14 @@
   同一分に複数の会議がある場合は2件目以降に `-{会議ID}` を付けて衝突を
   回避する(衝突したままだとZip内で同名の agenda.html が欠落するため)
 - 次第はHTMLで書き出す(app/Services/MeetingArchiveExportService)
+- 資料置き場の資料(materials)もZipの`materials/{資料ID}_{元のファイル名}`に
+  同梱し、agenda.htmlから相対リンクする。一括ダウンロードは次第にリンク
+  していない資料も含めて組織の全資料をZip直下の`materials/`に入れ、各会議
+  フォルダの agenda.html からは`../materials/...`を参照する(重複同梱を
+  避けるため)。個別ダウンロードはその会議の次第からリンクされた資料だけを
+  入れる。以前は次第項目のmaterialを読み込んでおらず、リンクした資料が
+  Zipから漏れていた(`tests/Feature/MeetingArchiveMaterialsExportTest.php`)。
+  元のファイル名はパス区切り・制御文字を`_`に置き換えてから使う
 - 一括ダウンロードは解約時のデータ持ち出し手段でもあるため、確実に
   全件含めること。一括・個別どちらのダウンロードルートも
   `subscribed`ミドルウェアの対象外(トライアル終了・未契約でも

@@ -142,6 +142,14 @@ class Organization extends Model
     }
 
     /**
+     * @return HasMany<Material, $this>
+     */
+    public function materials(): HasMany
+    {
+        return $this->hasMany(Material::class);
+    }
+
+    /**
      * @return HasMany<Member, $this>
      */
     public function members(): HasMany

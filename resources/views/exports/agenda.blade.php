@@ -15,6 +15,12 @@
     </style>
 </head>
 <body>
+    @php
+        // Zip内の相対リンク。ファイル名に日本語や空白を含むことがあるため
+        // パスの各要素をURLエンコードする
+        $materialsHrefPrefix ??= '';
+        $materialHref = fn ($material) => $materialsHrefPrefix.implode('/', array_map('rawurlencode', explode('/', \App\Services\MeetingArchiveExportService::materialArchivePath($material))));
+    @endphp
     <h1>{{ $meeting->name }}</h1>
     <dl>
         <dt>開催日時</dt>
@@ -33,6 +39,9 @@
                 @if ($item->site)
                     <br><a href="sites/{{ $item->site->uuid }}/{{ $item->site->index_path }}">議案を見る</a>
                 @endif
+                @if ($item->material)
+                    <br><a href="{{ $materialHref($item->material) }}">資料「{{ $item->material->title }}」を見る</a>
+                @endif
 
                 @if ($item->children->isNotEmpty())
                     <ol>
@@ -44,6 +53,9 @@
                                 @endif
                                 @if ($child->site)
                                     <br><a href="sites/{{ $child->site->uuid }}/{{ $child->site->index_path }}">議案を見る</a>
+                                @endif
+                                @if ($child->material)
+                                    <br><a href="{{ $materialHref($child->material) }}">資料「{{ $child->material->title }}」を見る</a>
                                 @endif
                             </li>
                         @endforeach
