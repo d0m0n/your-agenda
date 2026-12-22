@@ -472,8 +472,12 @@ Stripe(Laravel Cashier)を使った月額課金と、14日間の無料トライ�
 を想定しています。詳細な制約・手順は `CLAUDE.md` の「本番環境の制約」を
 参照してください。特に見落としやすい点だけ、ここに要点をまとめます。
 
-通常のデプロイフローは `git pull` → `composer install --no-dev` →
-`php artisan migrate` → (`public/build/` を手動アップロード)です。
+通常のデプロイフローは、サーバーの `~/your-agenda` で `git pull` →
+`php composer.phar install --no-dev`(`composer.lock` が変わったとき) →
+`php artisan migrate --force`(マイグレーションが増えたとき) →
+`php artisan view:clear` を実行し、必要に応じて `public/build/` を手動
+アップロードする流れです。サーバーに `composer` コマンドは無いため
+`composer.phar` を使います(ホーム直下にある場合は `php ~/composer.phar`)。
 
 1. **フロントエンド資材は手動アップロード**: `public/build/` は
    `.gitignore` 対象のため `git pull` では配置されません。デプロイ前に

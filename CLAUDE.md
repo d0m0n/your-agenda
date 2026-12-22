@@ -259,9 +259,16 @@
   良いが、`ln -s ~/your-agenda/public ~/www/your-agenda` のように
   シンボリックリンクで公開ディレクトリに見せる方法でも動作確認済み
   (index.phpの相対パスがそのまま使えるため書き換え不要)
-- SSH接続可、composer は SSH 経由で実行
-- 本番でSailは使わない(Dockerは開発専用)。デプロイは git pull +
-  composer install --no-dev + migrate を想定
+- SSH接続可。サーバーに`composer`コマンドは無い(Command not foundになる)
+  ため、SSHで`php composer.phar`を実行する(composer.pharが`~/your-agenda`では
+  なくホーム直下にある場合は`php ~/composer.phar`)
+- 本番でSailは使わない(Dockerは開発専用)。デプロイは`~/your-agenda`で
+  次を順に実行する:
+  1. `git pull`
+  2. `php composer.phar install --no-dev`(composer.lockが変わったとき。
+     忘れるとパッケージの更新が本番に入らない)
+  3. `php artisan migrate --force`(マイグレーションが増えたとき)
+  4. `php artisan view:clear`
 - フロントエンド資材(public/build/)は.gitignore対象のためgit pullでは
   配置されず、サーバーにNode.jsも無い想定。デプロイ前にローカルで
   npm run build を実行し、生成された public/build/ を rsync/scp/FTP
