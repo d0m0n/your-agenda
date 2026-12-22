@@ -39,19 +39,22 @@ class MeetingMinutesController extends Controller
         $context = $contextBuilder->build($meeting);
 
         try {
-            $minutesBody = $generator->generate($validated['transcript'], $context['content_blocks']);
+            $minutes = $generator->generate($validated['transcript'], $context['content_blocks']);
         } catch (MinutesGenerationException $e) {
             return back()->withInput()->withErrors(['transcript' => $e->getMessage()]);
         }
 
         $meeting->update([
             'minutes_transcript' => $validated['transcript'],
-            'minutes_body' => $minutesBody,
+            'minutes_body' => $minutes->body,
             'minutes_generated_at' => now(),
         ]);
 
         return redirect()->route('meetings.minutes.edit', $meeting)
-            ->with('status', '議事録を生成しました。内容を確認・編集してください。')
+            ->with('status', $minutes->truncated
+                ? '議事録を途中まで生成しました。'
+                : '議事録を生成しました。内容を確認・編集してください。')
+            ->with('minutesTruncated', $minutes->truncated)
             ->with('skippedAttachments', $context['skipped']);
     }
 

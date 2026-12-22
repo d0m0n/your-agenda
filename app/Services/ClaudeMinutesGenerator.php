@@ -7,6 +7,7 @@ use Anthropic\Core\Exceptions\APIConnectionException;
 use Anthropic\Core\Exceptions\APIStatusException;
 use Anthropic\Core\Exceptions\NotFoundException;
 use Anthropic\Core\Exceptions\RateLimitException;
+use Anthropic\Messages\StopReason;
 use App\Exceptions\MinutesGenerationException;
 use Throwable;
 
@@ -41,7 +42,7 @@ PROMPT;
     /**
      * @param  array<int, array<string, mixed>>  $contentBlocks
      */
-    public function generate(string $transcript, array $contentBlocks): string
+    public function generate(string $transcript, array $contentBlocks): GeneratedMinutes
     {
         $userContent = [
             ...$contentBlocks,
@@ -73,7 +74,13 @@ PROMPT;
 
         foreach ($message->content as $block) {
             if ($block->type === 'text') {
-                return $block->text;
+                return new GeneratedMinutes(
+                    body: $block->text,
+                    truncated: in_array($message->stopReason, [
+                        StopReason::MAX_TOKENS->value,
+                        StopReason::MODEL_CONTEXT_WINDOW_EXCEEDED->value,
+                    ], true),
+                );
             }
         }
 

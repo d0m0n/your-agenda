@@ -692,6 +692,10 @@
   キャッチ)を日本語の案内文に変換して`App\Exceptions\
   MinutesGenerationException`としてrethrowする。テストでモックしやすい
   よう`final`にしていない
+- 応答の`stopReason`が出力上限(`max_tokens`等)の場合、生成結果
+  (`App\Services\GeneratedMinutes`)の`truncated`がtrueになる。途中までの本文は
+  保存したうえで、議事録画面に「途中で切れている可能性があります」と警告を
+  出す(上限は`config('claude.max_tokens')`、`.env`の`CLAUDE_MAX_TOKENS`)
 - `meetings.minutes_transcript`(貼り付けた文字起こし、生成失敗時も
   消えないよう保存)・`minutes_body`(生成・手動編集後の本文、
   `invitation_pdf_body`等と同じ方針)・`minutes_generated_at`をmeetings

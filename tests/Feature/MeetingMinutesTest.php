@@ -6,6 +6,7 @@ use App\Enums\OrganizationPlan;
 use App\Exceptions\MinutesGenerationException;
 use App\Models\Meeting;
 use App\Services\ClaudeMinutesGenerator;
+use App\Services\GeneratedMinutes;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreatesTenants;
 use Tests\TestCase;
@@ -74,7 +75,7 @@ class MeetingMinutesTest extends TestCase
         $meeting = Meeting::factory()->for($general->organization, 'organization')->create();
 
         $this->mock(ClaudeMinutesGenerator::class, function ($mock) {
-            $mock->shouldReceive('generate')->once()->andReturn('生成された議事録テキスト');
+            $mock->shouldReceive('generate')->once()->andReturn(new GeneratedMinutes('生成された議事録テキスト'));
         });
 
         $response = $this->actingAs($general)->post(route('meetings.minutes.generate', $meeting), [
@@ -87,6 +88,28 @@ class MeetingMinutesTest extends TestCase
         $this->assertSame('会議の文字起こしテキストです。', $meeting->minutes_transcript);
         $this->assertSame('生成された議事録テキスト', $meeting->minutes_body);
         $this->assertNotNull($meeting->minutes_generated_at);
+
+        $this->get(route('meetings.minutes.edit', $meeting))
+            ->assertDontSee('議事録が途中で切れている可能性があります');
+    }
+
+    public function test_truncated_minutes_are_saved_and_shown_with_a_warning(): void
+    {
+        [, $general] = $this->makeSubscribedOrganization(OrganizationPlan::Plus);
+        $meeting = Meeting::factory()->for($general->organization, 'organization')->create();
+
+        $this->mock(ClaudeMinutesGenerator::class, function ($mock) {
+            $mock->shouldReceive('generate')->once()->andReturn(new GeneratedMinutes('途中までの議事録', truncated: true));
+        });
+
+        $this->actingAs($general)
+            ->followingRedirects()
+            ->post(route('meetings.minutes.generate', $meeting), ['transcript' => '長い文字起こし'])
+            ->assertOk()
+            ->assertSee('議事録が途中で切れている可能性があります')
+            ->assertSee('途中までの議事録');
+
+        $this->assertSame('途中までの議事録', $meeting->fresh()->minutes_body);
     }
 
     public function test_generation_failure_redisplays_the_pasted_transcript_with_an_error(): void

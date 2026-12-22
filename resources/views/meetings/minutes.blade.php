@@ -8,6 +8,17 @@
     <div class="py-6 sm:py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
+            @if (session('minutesTruncated'))
+                <div role="alert" class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/40 rounded-lg p-4">
+                    <p class="text-sm font-semibold text-amber-800 dark:text-amber-300 mb-2">
+                        {{ __('議事録が途中で切れている可能性があります') }}
+                    </p>
+                    <p class="text-xs text-amber-700 dark:text-amber-400">
+                        {{ __('内容が長く、一度に作成できる上限に達しました。最後の議題まで書かれているかを確認し、足りない部分は書き足してください。文字起こしを前半と後半に分けて生成する場合は、上書きされるため、先に今の議事録を別の場所へコピーしてください。') }}
+                    </p>
+                </div>
+            @endif
+
             @if (session('skippedAttachments') && count(session('skippedAttachments')) > 0)
                 <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700/40 rounded-lg p-4">
                     <p class="text-sm font-semibold text-amber-800 dark:text-amber-300 mb-2">
